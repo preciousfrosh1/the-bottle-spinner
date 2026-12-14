@@ -2,102 +2,142 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE BOTTLE SPINNER</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;background:#071426;color:#fff;
-  font-family:Arial,sans-serif;text-align:center;
-  min-height:100vh;padding:20px 14px;
+  margin:0;background:#080808;color:#f8f3e8;
+  font-family:Arial,sans-serif;padding:18px 14px 35px;
 }
-.container{max-width:480px;margin:auto}
-h1{color:#f5c65b;font-size:27px;margin:12px 0 5px}
-.subtitle{color:#aebbd0;font-size:13px;margin-bottom:22px}
-.panel{
-  background:#10233c;border:1px solid #263d59;
-  border-radius:16px;padding:18px;margin:14px 0;
+:root{--gold:#d8ad55;--muted:#a99b7e;--panel:#15130f}
+.app{max-width:460px;margin:auto}
+header{text-align:center;padding:15px 0 22px}
+.brand{font-size:12px;letter-spacing:5px;color:var(--gold)}
+h1{font-size:28px;letter-spacing:1px;margin:9px 0}
+.tagline{font-size:12px;color:var(--muted)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.balance{
+  flex:1;background:linear-gradient(135deg,#211b10,#111);
+  border:1px solid #604b27;border-radius:14px;padding:13px;
 }
-.balance{font-size:14px;color:#bdc9d9}
-.balance strong{display:block;color:#f5c65b;font-size:27px;margin-top:7px}
-h3{margin:4px 0 15px;color:#f5c65b}
-.choices{display:flex;gap:12px;margin-bottom:18px}
-.choice{
-  flex:1;border:2px solid #45566e;border-radius:12px;
-  padding:14px 5px;background:#172d49;color:#fff;
-  font-weight:bold;font-size:17px;cursor:pointer;
+.label{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.amount{font-size:23px;color:var(--gold);font-weight:bold;margin-top:6px}
+.music{
+  border:1px solid #80632e;background:#19150e;color:var(--gold);
+  border-radius:12px;padding:13px 11px;font-size:12px;
 }
-.choice.selected{border-color:#f5c65b;background:#493b1e;color:#ffd875}
-.choice small{display:block;font-size:12px;margin-top:5px}
-.stakes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.stake{
-  border:1px solid #536782;background:#172d49;color:white;
-  padding:10px 13px;border-radius:9px;cursor:pointer;
+.card{
+  background:linear-gradient(145deg,#191712,#100f0d);
+  border:1px solid #3e3320;border-radius:18px;
+  padding:17px;margin-top:15px;
 }
-.stake.selected{background:#f5c65b;color:#101a29;border-color:#f5c65b}
+.section-title{
+  font-size:11px;letter-spacing:2px;color:var(--gold);
+  text-align:center;margin:0 0 15px;
+}
 .arena{
-  position:relative;height:250px;overflow:hidden;
-  border-radius:14px;background:#0a1a2d;
-  border:1px solid #344a65;
-  display:flex;align-items:center;justify-content:center;
+  height:270px;position:relative;overflow:hidden;
+  border-radius:15px;border:1px solid #544325;
+  background:radial-gradient(ellipse at center,#302719 0%,#15120d 65%,#090909 100%);
 }
 .zone{
   position:absolute;left:0;width:100%;height:50%;
-  display:flex;align-items:flex-start;justify-content:center;
-  padding-top:17px;font-weight:bold;font-size:14px;
-  letter-spacing:2px;color:#b9c9dc;
+  display:flex;justify-content:center;
+  color:#d4bd8c;font-size:12px;font-weight:bold;letter-spacing:4px;
 }
-.zone.up{top:0;background:linear-gradient(#183c38,#0a1a2d)}
-.zone.down{bottom:0;align-items:flex-end;padding:0 0 17px;background:linear-gradient(#0a1a2d,#392b27)}
-.divider{
-  position:absolute;left:0;right:0;top:50%;
-  border-top:2px dashed #f5c65b;z-index:2;
+.zone.up{top:0;align-items:flex-start;padding-top:19px}
+.zone.down{bottom:0;align-items:flex-end;padding-bottom:19px}
+.line{
+  position:absolute;top:50%;left:8%;right:8%;
+  border-top:1px dashed #b58b42;
 }
 .bottle{
-  width:42px;height:145px;z-index:3;
-  transform:rotate(0deg);
+  position:absolute;left:50%;top:50%;width:45px;height:155px;
+  margin-left:-22.5px;margin-top:-77.5px;
+  transform:rotate(0deg);z-index:2;
   transform-origin:center center;
   transition:transform 3.5s cubic-bezier(.12,.72,.18,1);
 }
-.bottle svg{width:100%;height:100%;overflow:visible}
-button:disabled{opacity:.5;cursor:not-allowed}
+.bottle svg{width:100%;height:100%}
+.predictions{display:flex;gap:12px}
+.choice{
+  flex:1;padding:17px 8px;border:1px solid #55452b;
+  border-radius:13px;background:#1c1912;color:#eee;
+  font-weight:bold;font-size:17px;
+}
+.choice small{display:block;font-size:11px;color:var(--gold);margin-top:5px}
+.choice.selected{
+  background:linear-gradient(145deg,#59431d,#241b0d);
+  border:2px solid var(--gold);color:#ffdf9a;
+}
+.stakes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stake{
+  padding:12px 4px;background:#211d15;border:1px solid #493b25;
+  border-radius:10px;color:#e8d8b7;font-weight:bold;
+}
+.stake.selected{background:#6b5124;color:#fff;border-color:#e2b85f}
 .spin{
-  width:100%;padding:16px;border:0;border-radius:12px;
-  background:#f5c65b;color:#101a29;font-size:18px;
-  font-weight:bold;cursor:pointer;margin-top:16px;
+  width:100%;margin-top:17px;padding:18px;
+  border:0;border-radius:12px;
+  background:linear-gradient(100deg,#9c722c,#f0ce80,#a77b32);
+  color:#171108;font-weight:900;font-size:17px;
+  letter-spacing:3px;
 }
-.result{font-size:17px;font-weight:bold;min-height:25px;margin-top:14px}
-.music{
-  background:#172d49;border:1px solid #536782;color:#f5c65b;
-  padding:10px 15px;border-radius:20px;cursor:pointer;
-  margin:8px 0 4px;
+.spin:disabled,.choice:disabled,.stake:disabled{opacity:.5}
+.result{text-align:center;min-height:27px;margin-top:15px;font-size:14px;color:var(--gold);line-height:1.5}
+.history-row{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:10px 0;border-bottom:1px solid #30291e;
+  font-size:12px;color:#d8c9a9;
 }
-.history{font-size:13px;color:#c4d0df;text-align:left;line-height:1.8}
-.history div{border-bottom:1px solid #293e57;padding:5px 0}
-.note{font-size:11px;color:#91a2b9;margin-top:18px;line-height:1.5}
+.empty{text-align:center;color:#877b65;font-size:12px}
+.footer{text-align:center;color:#756c5b;font-size:10px;line-height:1.6;margin-top:19px}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="app">
+<header>
+  <div class="brand">THE LUXURY GAME EXPERIENCE</div>
+  <h1>THE BOTTLE SPINNER</h1>
+  <div class="tagline">Choose your side. Trust your luck.</div>
+</header>
 
-<h1>THE BOTTLE SPINNER</h1>
-<div class="subtitle">Make your choice. Spin the bottle. Test your luck.</div>
-
-<button class="music" id="musicButton">♫ Music: ON</button>
-
-<div class="panel balance">
-  DEMO BALANCE
-  <strong id="balance">₦1,000</strong>
+<div class="topbar">
+  <div class="balance">
+    <div class="label">DEMO BALANCE</div>
+    <div class="amount" id="balance">₦1,000</div>
+  </div>
+  <button class="music" id="musicButton">♫ MUSIC ON</button>
 </div>
 
-<div class="panel">
-  <h3>MAKE YOUR PREDICTION</h3>
-  <div class="choices">
+<div class="card">
+  <div class="section-title">THE SPIN ARENA</div>
+  <div class="arena">
+    <div class="zone up">UP</div>
+    <div class="zone down">DOWN</div>
+    <div class="line"></div>
+    <div class="bottle" id="bottle">
+      <svg viewBox="0 0 60 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="19" y="36" width="22" height="126" rx="10"
+          fill="#d8ad55" stroke="#f7d88f" stroke-width="2"/>
+        <rect x="22" y="8" width="16" height="34" rx="4"
+          fill="#d8ad55" stroke="#f7d88f" stroke-width="2"/>
+        <rect x="23" y="3" width="14" height="8" rx="2" fill="#f7d88f"/>
+        <rect x="23" y="60" width="14" height="65" rx="5"
+          fill="#ffe5a8" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-title">MAKE YOUR PREDICTION</div>
+  <div class="predictions">
     <button class="choice" id="upChoice">UP <small>2×</small></button>
     <button class="choice" id="downChoice">DOWN <small>2×</small></button>
   </div>
-
-  <h3>SELECT STAKE</h3>
+  <div class="section-title" style="margin-top:23px">SELECT YOUR STAKE</div>
   <div class="stakes">
     <button class="stake selected" data-value="10">₦10</button>
     <button class="stake" data-value="30">₦30</button>
@@ -105,301 +145,196 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button class="stake" data-value="500">₦500</button>
     <button class="stake" data-value="1000">₦1,000</button>
   </div>
+  <button class="spin" id="spinButton">SPIN NOW</button>
+  <div class="result" id="result">Select UP or DOWN to begin.</div>
 </div>
 
-<div class="panel">
-  <div class="arena">
-    <div class="zone up">UP</div>
-    <div class="zone down">DOWN</div>
-    <div class="divider"></div>
-
-    <div class="bottle" id="bottle">
-      <svg viewBox="0 0 60 180" xmlns="http://www.w3.org/2000/svg">
-        <rect x="19" y="36" width="22" height="126" rx="10"
-          fill="#d8a944" stroke="#ffe09a" stroke-width="2"/>
-        <rect x="22" y="8" width="16" height="34" rx="4"
-          fill="#d8a944" stroke="#ffe09a" stroke-width="2"/>
-        <rect x="23" y="3" width="14" height="8" rx="2"
-          fill="#ffe09a"/>
-        <rect x="23" y="60" width="14" height="65" rx="5"
-          fill="#f8d77c" opacity=".45"/>
-      </svg>
-    </div>
-  </div>
-
-  <button class="spin" id="spinButton">SPIN BOTTLE</button>
-  <div class="result" id="result">Choose UP or DOWN to begin.</div>
+<div class="card">
+  <div class="section-title">RECENT GAMES</div>
+  <div id="history" class="empty">Your game history will appear here.</div>
 </div>
 
-<div class="panel">
-  <h3>GAME HISTORY</h3>
-  <div class="history" id="history">No games played yet.</div>
+<div class="footer">
+  DEMO GAME ONLY · Virtual credits have no cash value.<br>
+  No real-money deposits or withdrawals.
 </div>
-
-<div class="note">
-  Demo game only. Credits have no cash value. No real-money deposits or withdrawals.
-</div>
-
 </div>
 
 <script>
-const balanceDisplay = document.getElementById("balance");
-const bottle = document.getElementById("bottle");
-const spinButton = document.getElementById("spinButton");
-const resultDisplay = document.getElementById("result");
-const historyDisplay = document.getElementById("history");
-const musicButton = document.getElementById("musicButton");
+const $=id=>document.getElementById(id);
+let balance=1000,side="",stake=10,spinning=false;
+let musicOn=true,audio=null,musicTimer=null,spinOsc=null;
+let rotation=0,round=0;
 
-let balance = 1000;
-let selectedSide = "";
-let selectedStake = 10;
-let spinning = false;
-let currentRotation = 0;
-let musicEnabled = true;
-
-let audioContext = null;
-let musicTimer = null;
-let spinTimer = null;
-let musicNodes = [];
-let soundSequence = 0;
-
-function updateBalance(){
-  balanceDisplay.textContent = "₦" + balance.toLocaleString("en-NG");
-}
-
-function chooseSide(side){
-  if(spinning) return;
-  selectedSide = side;
-  document.getElementById("upChoice").classList.toggle("selected",side==="UP");
-  document.getElementById("downChoice").classList.toggle("selected",side==="DOWN");
-  resultDisplay.textContent = "Your choice: " + side;
-}
-
-document.getElementById("upChoice").addEventListener("click",()=>chooseSide("UP"));
-document.getElementById("downChoice").addEventListener("click",()=>chooseSide("DOWN"));
-
-document.querySelectorAll(".stake").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(spinning) return;
-    selectedStake = Number(button.dataset.value);
-    document.querySelectorAll(".stake").forEach(b=>b.classList.remove("selected"));
-    button.classList.add("selected");
-  });
-});
-
-function getAudio(){
-  if(!audioContext){
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx) return null;
-    audioContext = new AudioCtx();
+function audioReady(){
+  if(!audio){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    audio=new AC();
   }
-  if(audioContext.state==="suspended") audioContext.resume();
-  return audioContext;
+  if(audio.state==="suspended")audio.resume();
+  return audio;
 }
 
-function tone(frequency,duration,type="sine",volume=.08,delay=0){
-  const ctx=getAudio();
-  if(!ctx) return;
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.type=type;
-  oscillator.frequency.setValueAtTime(frequency,ctx.currentTime+delay);
-  gain.gain.setValueAtTime(.0001,ctx.currentTime+delay);
-  gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+delay+.02);
-  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);
-  oscillator.connect(gain);
-  gain.connect(ctx.destination);
-  oscillator.start(ctx.currentTime+delay);
-  oscillator.stop(ctx.currentTime+delay+duration+.03);
+function tone(freq,duration,delay=0,volume=.07,type="sine"){
+  const a=audioReady();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,a.currentTime+delay);
+  g.gain.linearRampToValueAtTime(volume,a.currentTime+delay+.025);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+delay+duration);
+  o.connect(g);g.connect(a.destination);
+  o.start(a.currentTime+delay);o.stop(a.currentTime+delay+duration+.04);
 }
 
 function stopMusic(){
-  if(musicTimer){
-    clearInterval(musicTimer);
-    musicTimer=null;
-  }
-  musicNodes.forEach(node=>{
-    try{node.stop()}catch(e){}
-  });
-  musicNodes=[];
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
 }
-
 function startMusic(){
-  if(!musicEnabled || spinning || musicTimer) return;
-  const ctx=getAudio();
-  if(!ctx) return;
-
+  if(!musicOn||spinning||musicTimer)return;
   const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
-  let index=0;
-
-  function playMusicNote(){
-    if(!musicEnabled || spinning) return;
-    const oscillator=ctx.createOscillator();
-    const gain=ctx.createGain();
-    oscillator.type="sine";
-    oscillator.frequency.value=notes[index%notes.length];
-    gain.gain.setValueAtTime(.0001,ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(.018,ctx.currentTime+.15);
-    gain.gain.linearRampToValueAtTime(.0001,ctx.currentTime+.8);
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-    oscillator.start();
-    oscillator.stop(ctx.currentTime+.85);
-    index++;
+  let i=0;
+  function note(){
+    if(!musicOn||spinning)return;
+    tone(notes[i++%notes.length],.75,0,.015,"sine");
   }
-
-  playMusicNote();
-  musicTimer=setInterval(playMusicNote,900);
+  note();musicTimer=setInterval(note,900);
 }
-
-function playSpinSound(){
+function startSpinSound(){
   stopSpinSound();
-  const ctx=getAudio();
-  if(!ctx) return;
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.type="triangle";
-  oscillator.frequency.setValueAtTime(170,ctx.currentTime);
-  oscillator.frequency.linearRampToValueAtTime(480,ctx.currentTime+3.4);
-  gain.gain.setValueAtTime(.0001,ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(.055,ctx.currentTime+.15);
-  oscillator.connect(gain);
-  gain.connect(ctx.destination);
-  oscillator.start();
-  spinTimer={oscillator,gain};
+  const a=audioReady();if(!a)return;
+  spinOsc=a.createOscillator();
+  const g=a.createGain();
+  spinOsc.type="triangle";
+  spinOsc.frequency.setValueAtTime(150,a.currentTime);
+  spinOsc.frequency.linearRampToValueAtTime(430,a.currentTime+3.5);
+  g.gain.value=.035;
+  spinOsc.connect(g);g.connect(a.destination);spinOsc.start();
 }
-
 function stopSpinSound(){
-  if(!spinTimer) return;
-  try{
-    spinTimer.gain.gain.setTargetAtTime(.0001,audioContext.currentTime,.04);
-    spinTimer.oscillator.stop(audioContext.currentTime+.2);
-  }catch(e){}
-  spinTimer=null;
+  if(!spinOsc)return;
+  try{spinOsc.stop()}catch(e){}
+  spinOsc=null;
+}
+function winSound(){
+  tone(523,.2);tone(659,.2,.2);tone(784,.25,.4);tone(1047,.4,.65);
+}
+function loseSound(){
+  tone(300,.3,0,.06,"triangle");
+  tone(240,.35,.3,.06,"triangle");
+  tone(180,.4,.65,.06,"triangle");
 }
 
-function playWinSound(){
-  tone(523,.2,"sine",.09,0);
-  tone(659,.2,"sine",.09,.2);
-  tone(784,.35,"sine",.09,.4);
-  tone(1047,.45,"sine",.08,.7);
+function updateBalance(){
+  $("balance").textContent="₦"+balance.toLocaleString("en-NG");
 }
-
-function playLoseSound(){
-  tone(300,.3,"triangle",.07,0);
-  tone(240,.35,"triangle",.07,.3);
-  tone(180,.5,"triangle",.07,.65);
+function selectSide(value){
+  if(spinning)return;
+  side=value;
+  $("upChoice").classList.toggle("selected",value==="UP");
+  $("downChoice").classList.toggle("selected",value==="DOWN");
+  $("result").textContent="Selected: "+value;
 }
+$("upChoice").onclick=()=>selectSide("UP");
+$("downChoice").onclick=()=>selectSide("DOWN");
 
-musicButton.addEventListener("click",()=>{
-  getAudio();
-  musicEnabled=!musicEnabled;
-  musicButton.textContent=musicEnabled?"♫ Music: ON":"♫ Music: OFF";
-  if(musicEnabled && !spinning) startMusic();
-  else stopMusic();
+document.querySelectorAll(".stake").forEach(b=>{
+  b.onclick=()=>{
+    if(spinning)return;
+    stake=Number(b.dataset.value);
+    document.querySelectorAll(".stake").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+  };
 });
 
-function classifyAngle(angle){
-  const normalized=((angle%360)+360)%360;
+$("musicButton").onclick=()=>{
+  audioReady();musicOn=!musicOn;
+  $("musicButton").textContent=musicOn?"♫ MUSIC ON":"♫ MUSIC OFF";
+  if(musicOn&&!spinning)startMusic();else stopMusic();
+};
 
-  // Bottle points UP for angles 0–89 and 271–359.
-  // It points DOWN for angles 91–269.
-  // Exactly sideways is MIDDLE.
-  if(normalized===90 || normalized===270) return "MIDDLE";
-  if(normalized<90 || normalized>270) return "UP";
-  return "DOWN";
+function setLocked(value){
+  spinning=value;
+  $("spinButton").disabled=value;
+  document.querySelectorAll(".choice,.stake").forEach(b=>b.disabled=value);
 }
-
 function addHistory(text){
-  if(historyDisplay.textContent==="No games played yet."){
-    historyDisplay.textContent="";
+  if($("history").classList.contains("empty")){
+    $("history").classList.remove("empty");
+    $("history").textContent="";
   }
   const row=document.createElement("div");
+  row.className="history-row";
   row.textContent=text;
-  historyDisplay.prepend(row);
-  while(historyDisplay.children.length>10){
-    historyDisplay.removeChild(historyDisplay.lastChild);
-  }
+  $("history").prepend(row);
+  while($("history").children.length>10)
+    $("history").lastChild.remove();
 }
 
-spinButton.addEventListener("click",()=>{
-  if(spinning) return;
-  if(!selectedSide){
-    resultDisplay.textContent="Please select UP or DOWN first.";
-    return;
-  }
-  if(balance<selectedStake){
-    resultDisplay.textContent="Insufficient demo balance.";
-    return;
-  }
+// UP is centred at 0 degrees; DOWN is centred at 180 degrees.
+// Sideways positions are MIDDLE and are not selectable.
+function classify(angle){
+  const a=((angle%360)+360)%360;
+  if(a>=80&&a<=100||a>=260&&a<=280)return "MIDDLE";
+  if(a>100&&a<260)return "DOWN";
+  return "UP";
+}
 
-  getAudio();
-  spinning=true;
-  spinButton.disabled=true;
-  document.querySelectorAll(".choice,.stake").forEach(b=>b.disabled=true);
+$("spinButton").onclick=()=>{
+  if(spinning)return;
+  if(!side){$("result").textContent="Please select UP or DOWN.";return}
+  if(balance<stake){$("result").textContent="Not enough demo credits.";return}
 
-  stopMusic();
-  stopSpinSound();
+  audioReady();
+  setLocked(true);
+  stopMusic();stopSpinSound();
+  balance-=stake;updateBalance();
+  $("result").textContent="The bottle is spinning...";
+  startSpinSound();
 
-  balance-=selectedStake;
-  updateBalance();
+  // Select an angle, then use that exact angle for both animation and result.
+  const angle=Math.floor(Math.random()*360);
+  const extra=5+Math.floor(Math.random()*3);
+  const start=rotation;
+  const target=start+extra*360+angle;
+  rotation=target;
 
-  resultDisplay.textContent="Bottle spinning...";
-  playSpinSound();
+  $("bottle").style.transition="transform 3.5s cubic-bezier(.12,.72,.18,1)";
+  $("bottle").style.transform=`rotate(${target}deg)`;
 
-  // Choose the final direction independently of the selected prediction.
-  // The displayed bottle angle is the same angle used to determine the result.
-  const finalAngle=Math.floor(Math.random()*360);
-  const extraSpins=5+Math.floor(Math.random()*4);
-  const targetRotation=currentRotation+(extraSpins*360)+finalAngle;
-  currentRotation=targetRotation;
-
-  bottle.style.transition="transform 3.5s cubic-bezier(.12,.72,.18,1)";
-  bottle.style.transform="rotate("+targetRotation+"deg)";
-
-  const thisSpin=++soundSequence;
-
+  const thisRound=++round;
   setTimeout(()=>{
-    if(thisSpin!==soundSequence) return;
-
+    if(thisRound!==round)return;
     stopSpinSound();
 
-    const outcome=classifyAngle(finalAngle);
+    const outcome=classify(angle);
     let message="";
 
     if(outcome==="MIDDLE"){
       message="MIDDLE! Your stake is lost.";
-    }else if(outcome===selectedSide){
-      const winnings=selectedStake*2;
-      balance+=winnings;
-      message="YOU WON! Bottle landed "+outcome+". +₦"+winnings.toLocaleString("en-NG");
-      playWinSound();
+    }else if(outcome===side){
+      const prize=stake*2;
+      balance+=prize;
+      message="YOU WON! "+outcome+" · +₦"+prize.toLocaleString("en-NG");
+      winSound();
     }else{
       message="YOU LOST! Bottle landed "+outcome+".";
-      playLoseSound();
+      loseSound();
     }
 
     updateBalance();
-    resultDisplay.textContent=message;
-    addHistory("Selected: "+selectedSide+" | Result: "+outcome+" | "+message);
+    $("result").textContent=message;
+    addHistory("Choice: "+side+" | Landed: "+outcome+" | "+message);
 
-    spinning=false;
-    spinButton.disabled=false;
-    document.querySelectorAll(".choice,.stake").forEach(b=>b.disabled=false);
-
-    setTimeout(()=>{
-      if(musicEnabled) startMusic();
-    },1300);
-
+    setLocked(false);
+    setTimeout(()=>{if(musicOn)startMusic()},1500);
   },3550);
-});
+};
 
-// Start audio only after the user interacts, as required by mobile browsers.
+// Mobile browsers require an interaction before audio can play.
 document.addEventListener("pointerdown",()=>{
-  if(!audioContext){
-    getAudio();
-    if(musicEnabled && !spinning) startMusic();
-  }
+  audioReady();
+  if(musicOn&&!spinning)startMusic();
 },{once:true});
 
 updateBalance();
