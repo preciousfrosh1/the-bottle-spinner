@@ -8,404 +8,449 @@
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  background: #061329;
-  color: white;
   font-family: Arial, sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 25px 10px;
-  border-bottom: 1px solid #c49b38;
-}
-
-.logo {
-  color: #e8bd58;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.subtitle {
-  color: #9eabc0;
-  font-size: 11px;
-  margin-top: 7px;
-  letter-spacing: 3px;
+  background: radial-gradient(circle at top, #173c70, #061329 70%);
+  color: white;
+  min-height: 100vh;
+  padding: 22px 15px;
 }
 
 .container {
   max-width: 480px;
   margin: auto;
-  padding: 20px;
 }
 
-.wallet {
-  background: linear-gradient(135deg, #142e54, #091a35);
-  border: 1px solid #b9913b;
-  border-radius: 15px;
-  padding: 20px;
+header {
   text-align: center;
   margin-bottom: 25px;
 }
 
-.wallet small {
-  color: #c4cddd;
-}
-
-.balance {
-  font-size: 32px;
-  font-weight: bold;
-  color: #f2c65b;
-  margin-top: 8px;
-}
-
-.game {
-  background: #0d2040;
-  border: 1px solid #243e63;
-  border-radius: 20px;
-  padding: 22px 15px;
-  text-align: center;
-}
-
-.game h2 {
-  color: #e8bd58;
+header h1 {
+  color: #e8bd60;
+  font-size: 27px;
   letter-spacing: 2px;
 }
 
-.board {
+header p {
+  color: #b9c8dc;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.card {
+  background: rgba(13, 34, 65, 0.95);
+  border: 1px solid rgba(232,189,96,.35);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.balance {
+  text-align: center;
+}
+
+.balance small {
+  color: #aabbd2;
+  font-size: 13px;
+}
+
+.balance h2 {
+  color: #e8bd60;
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.arena {
+  height: 280px;
+  border-radius: 18px;
+  border: 1px solid rgba(232,189,96,.4);
+  background:
+    radial-gradient(ellipse, #254a72 0%, #102b4c 55%, #081a32 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10px;
+  overflow: hidden;
   position: relative;
-  width: 250px;
-  height: 250px;
-  margin: 25px auto;
-  border-radius: 50%;
-  border: 5px solid #d9ac4c;
-  background: conic-gradient(
-    #1269a5 0deg 180deg,
-    #a87523 180deg 360deg
-  );
+}
+
+.direction {
+  color: #e8bd60;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 15px;
+}
+
+.bottle-stage {
+  width: 190px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.board::before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 100%;
-  background: #f8e5a5;
-}
-
-.label {
-  position: absolute;
-  font-size: 21px;
-  font-weight: bold;
-  text-shadow: 1px 2px 4px black;
-}
-
-.up {
-  top: 35px;
-}
-
-.down {
-  bottom: 35px;
+  perspective: 700px;
 }
 
 .bottle {
-  position: absolute;
-  font-size: 65px;
-  z-index: 2;
-  transition: transform 4s cubic-bezier(.12,.7,.15,1);
-  transform: rotate(0deg);
+  width: 165px;
+  height: 48px;
+  position: relative;
+  transform-origin: center center;
+  filter: drop-shadow(0 8px 5px rgba(0,0,0,.4));
+  will-change: transform;
 }
 
-.stake-title {
-  color: #c5d0df;
-  margin: 20px 0 12px;
-}
-
-.stakes {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.stakes button {
-  background: #152d50;
-  border: 1px solid #bd963f;
-  color: white;
-  border-radius: 8px;
-  padding: 12px 15px;
-  font-weight: bold;
-}
-
-.stakes button.selected {
-  background: #c69a3e;
-  color: #07162d;
-}
-
-.choices {
-  display: flex;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.choice {
-  flex: 1;
-  padding: 17px 5px;
-  border: 0;
-  border-radius: 10px;
-  font-size: 18px;
-  font-weight: bold;
-  color: white;
-}
-
-.choice:disabled,
-.spin:disabled {
-  opacity: .45;
-}
-
-.up-btn {
-  background: #0878bd;
-}
-
-.down-btn {
-  background: #b47b20;
-}
-
-.spin {
+.bottle svg {
   width: 100%;
-  margin-top: 20px;
-  padding: 17px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #d5a33b, #f5d47b);
-  color: #07162d;
-  font-size: 18px;
-  font-weight: 900;
+  height: 100%;
+  overflow: visible;
 }
 
 .result {
-  min-height: 55px;
-  margin-top: 20px;
-  color: #f2c65b;
-  font-size: 17px;
+  text-align: center;
+  color: #e8bd60;
+  min-height: 25px;
+  margin-top: 14px;
   font-weight: bold;
+  font-size: 16px;
+}
+
+.section-title {
+  color: #e8bd60;
+  margin-bottom: 13px;
+  font-size: 15px;
+}
+
+.stakes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.stakes button,
+.choice button {
+  background: #183b65;
+  color: white;
+  border: 1px solid #41658c;
+}
+
+button.selected {
+  background: #d9a83e;
+  color: #101c2c;
+  border-color: #f5d27f;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice button {
+  padding: 16px;
+  font-size: 16px;
+}
+
+#spinButton {
+  width: 100%;
+  background: linear-gradient(135deg, #f1d083, #c18b2d);
+  color: #14233a;
+  font-size: 17px;
+  padding: 17px;
+  margin-top: 17px;
+}
+
+#spinButton:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
 .history {
-  margin-top: 25px;
-  background: #0d2040;
-  padding: 18px;
-  border-radius: 15px;
-}
-
-.history h3 {
-  color: #e8bd58;
-}
-
-.history-item {
-  padding: 10px 0;
-  border-bottom: 1px solid #263c5d;
+  list-style: none;
+  color: #c6d3e4;
   font-size: 13px;
-  color: #c7d1df;
 }
 
-.note {
-  color: #8191a8;
+.history li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  justify-content: space-between;
+}
+
+.disclaimer {
   text-align: center;
+  color: #91a4bd;
   font-size: 11px;
-  margin: 25px 0;
+  line-height: 1.5;
+  margin: 18px 5px;
 }
 </style>
 </head>
 
 <body>
-
-<header>
-  <div class="logo">THE BOTTLE SPINNER</div>
-  <div class="subtitle">SPIN • PLAY • WIN</div>
-</header>
-
 <div class="container">
 
-  <div class="wallet">
-    <small>DEMO WALLET BALANCE</small>
-    <div class="balance" id="balance">₦1,000</div>
+<header>
+  <h1>THE BOTTLE SPINNER</h1>
+  <p>Choose your direction. Watch the bottle spin.</p>
+</header>
+
+<div class="card balance">
+  <small>DEMO WALLET BALANCE</small>
+  <h2 id="balance">₦1,000</h2>
+</div>
+
+<div class="card">
+  <div class="arena">
+    <div class="direction">UP</div>
+
+    <div class="bottle-stage">
+      <div class="bottle" id="bottle">
+        <svg viewBox="0 0 240 70" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f5e3a4"/>
+              <stop offset="45%" stop-color="#c69b43"/>
+              <stop offset="100%" stop-color="#80551d"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Bottle neck and body -->
+          <path d="M120 7
+                   L226 7
+                   Q237 7 237 18
+                   L237 52
+                   Q237 63 226 63
+                   L120 63
+                   Q108 63 108 52
+                   L108 18
+                   Q108 7 120 7Z"
+                fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
+
+          <path d="M18 20
+                   L108 20
+                   L108 50
+                   L18 50
+                   Q7 50 7 39
+                   L7 31
+                   Q7 20 18 20Z"
+                fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
+
+          <!-- Neck -->
+          <rect x="0" y="25" width="25" height="20"
+                rx="4" fill="#c99b42" stroke="#f8dda0" stroke-width="2"/>
+
+          <!-- Cap -->
+          <rect x="0" y="23" width="9" height="24"
+                rx="2" fill="#e8bd60"/>
+
+          <!-- Label -->
+          <rect x="130" y="15" width="78" height="40"
+                rx="5" fill="#102a4b" stroke="#f5d58c" stroke-width="2"/>
+
+          <text x="169" y="39" text-anchor="middle"
+                font-size="10" font-weight="bold" fill="#f5d58c">
+            SPINNER
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="direction">DOWN</div>
   </div>
 
-  <div class="game">
+  <div class="result" id="result">Choose your direction to begin</div>
+</div>
 
-    <h2>SPIN THE BOTTLE</h2>
-    <p>Choose your direction</p>
+<div class="card">
+  <div class="section-title">SELECT YOUR DEMO STAKE</div>
+  <div class="stakes">
+    <button onclick="selectStake(10,this)">₦10</button>
+    <button onclick="selectStake(30,this)">₦30</button>
+    <button onclick="selectStake(100,this)">₦100</button>
+    <button onclick="selectStake(500,this)">₦500</button>
+    <button onclick="selectStake(1000,this)">₦1,000</button>
+  </div>
+</div>
 
-    <div class="board">
-      <div class="label up">UP</div>
-      <div class="label down">DOWN</div>
-      <div class="bottle" id="bottle">🍾</div>
-    </div>
-
-    <div class="stake-title">SELECT YOUR DEMO STAKE</div>
-
-    <div class="stakes">
-      <button class="selected" data-stake="10">₦10</button>
-      <button data-stake="30">₦30</button>
-      <button data-stake="100">₦100</button>
-      <button data-stake="500">₦500</button>
-      <button data-stake="1000">₦1,000</button>
-    </div>
-
-    <div class="choices">
-      <button class="choice up-btn" id="upBtn">UP</button>
-      <button class="choice down-btn" id="downBtn">DOWN</button>
-    </div>
-
-    <button class="spin" id="spinBtn">SPIN BOTTLE</button>
-
-    <div class="result" id="result">
-      Select UP or DOWN to begin.
-    </div>
-
+<div class="card">
+  <div class="section-title">CHOOSE YOUR DIRECTION</div>
+  <div class="choice">
+    <button onclick="selectDirection('UP',this)">UP</button>
+    <button onclick="selectDirection('DOWN',this)">DOWN</button>
   </div>
 
-  <div class="history">
-    <h3>RECENT GAMES</h3>
-    <div id="history">
-      No games played yet.
-    </div>
-  </div>
+  <button id="spinButton" onclick="spin()">SPIN BOTTLE</button>
+</div>
 
-  <div class="note">
-    DEMO GAME ONLY • VIRTUAL CREDITS HAVE NO CASH VALUE
-  </div>
+<div class="card">
+  <div class="section-title">RECENT RESULTS</div>
+  <ul class="history" id="history">
+    <li>No games played yet</li>
+  </ul>
+</div>
+
+<p class="disclaimer">
+  DEMO VERSION ONLY. All balances and stakes are virtual credits
+  with no cash value. No real-money deposits, wagers or withdrawals.
+</p>
 
 </div>
 
 <script>
 let balance = 1000;
 let stake = 10;
-let selection = "";
+let direction = null;
 let spinning = false;
+let bottleAnimation = null;
 
-const balanceDisplay = document.getElementById("balance");
 const bottle = document.getElementById("bottle");
+const spinButton = document.getElementById("spinButton");
 const result = document.getElementById("result");
-const spinBtn = document.getElementById("spinBtn");
-const upBtn = document.getElementById("upBtn");
-const downBtn = document.getElementById("downBtn");
-const history = document.getElementById("history");
 
 function updateBalance() {
-  balanceDisplay.textContent =
+  document.getElementById("balance").textContent =
     "₦" + balance.toLocaleString("en-NG");
 }
 
-document.querySelectorAll("[data-stake]").forEach(button => {
-  button.addEventListener("click", () => {
-    if (spinning) return;
-
-    stake = Number(button.dataset.stake);
-
-    document.querySelectorAll("[data-stake]").forEach(b => {
-      b.classList.remove("selected");
-    });
-
-    button.classList.add("selected");
-    result.textContent = "Stake selected: ₦" + stake;
-  });
-});
-
-upBtn.addEventListener("click", () => {
-  if (spinning) return;
-  selection = "UP";
-  result.textContent = "You selected UP";
-});
-
-downBtn.addEventListener("click", () => {
-  if (spinning) return;
-  selection = "DOWN";
-  result.textContent = "You selected DOWN";
-});
-
-spinBtn.addEventListener("click", () => {
-
+function selectStake(amount, button) {
   if (spinning) return;
 
-  if (!selection) {
-    result.textContent = "Please select UP or DOWN first.";
+  stake = amount;
+
+  document.querySelectorAll(".stakes button").forEach(b =>
+    b.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+}
+
+function selectDirection(value, button) {
+  if (spinning) return;
+
+  direction = value;
+
+  document.querySelectorAll(".choice button").forEach(b =>
+    b.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+  result.textContent = "Your choice: " + value;
+}
+
+function spin() {
+  if (spinning) return;
+
+  if (!direction) {
+    result.textContent = "Please choose UP or DOWN first.";
     return;
   }
 
-  if (stake > balance) {
+  if (balance < stake) {
     result.textContent = "Insufficient demo balance.";
     return;
   }
 
   spinning = true;
+  spinButton.disabled = true;
+  result.textContent = "The bottle is spinning...";
+
   balance -= stake;
   updateBalance();
 
-  spinBtn.disabled = true;
-  upBtn.disabled = true;
-  downBtn.disabled = true;
-
-  result.textContent = "Bottle spinning...";
-
   const outcome = Math.random() < 0.5 ? "UP" : "DOWN";
 
-  const extra = Math.floor(Math.random() * 25);
-  const rotation = outcome === "UP"
-    ? 1800 + extra
-    : 1980 + extra;
+  // UP is 0 degrees; DOWN is 180 degrees.
+  const finalAngle = outcome === "UP" ? 0 : 180;
 
-  bottle.style.transform = "rotate(" + rotation + "deg)";
+  // Add several full turns before the bottle settles.
+  const fullTurns = 6 + Math.floor(Math.random() * 4);
+  const targetAngle = fullTurns * 360 + finalAngle;
 
-  setTimeout(() => {
+  if (bottleAnimation) {
+    bottleAnimation.cancel();
+  }
 
-    let message;
-
-    if (selection === outcome) {
-      const winnings = stake * 2;
-      balance += winnings;
-      message = "YOU WON! +₦" + winnings;
-      result.style.color = "#55e6a5";
-    } else {
-      message = "YOU LOST! Result: " + outcome;
-      result.style.color = "#ff7777";
+  bottleAnimation = bottle.animate(
+    [
+      { transform: "rotate(0deg)" },
+      { transform: `rotate(${targetAngle}deg)` }
+    ],
+    {
+      duration: 4800,
+      easing: "cubic-bezier(0.12, 0.72, 0.18, 1)",
+      fill: "forwards"
     }
+  );
 
-    updateBalance();
-    result.textContent = message;
+  bottleAnimation.onfinish = () => {
+    // Keep the final orientation after the animation completes.
+    bottle.style.transform = `rotate(${finalAngle}deg)`;
+    bottleAnimation.cancel();
+    bottleAnimation = null;
 
-    const item = document.createElement("div");
-    item.className = "history-item";
-    item.textContent =
-      "Your choice: " + selection +
-      " | Result: " + outcome +
-      " | Stake: ₦" + stake +
-      " | " + (selection === outcome ? "WIN" : "LOSS");
+    finishGame(outcome);
+  };
+}
 
-    if (history.textContent === "No games played yet.") {
-      history.textContent = "";
-    }
+function finishGame(outcome) {
+  const won = direction === outcome;
 
-    history.prepend(item);
+  if (won) {
+    const prize = stake * 2;
+    balance += prize;
+    result.textContent = "RESULT: " + outcome + " — YOU WON ₦" +
+      prize.toLocaleString("en-NG") + " demo credits!";
+  } else {
+    result.textContent = "RESULT: " + outcome + " — You lost this demo round.";
+  }
 
-    selection = "";
-    spinning = false;
+  updateBalance();
+  addHistory(outcome, won);
 
-    spinBtn.disabled = false;
-    upBtn.disabled = false;
-    downBtn.disabled = false;
+  spinning = false;
+  spinButton.disabled = false;
+}
 
-  }, 4200);
+function addHistory(outcome, won) {
+  const history = document.getElementById("history");
 
-});
+  if (history.children.length === 1 &&
+      history.children[0].textContent.includes("No games")) {
+    history.innerHTML = "";
+  }
+
+  const item = document.createElement("li");
+  const status = won ? "WON" : "LOST";
+
+  item.innerHTML =
+    `<span>${outcome}</span><span>${status}</span>`;
+
+  history.prepend(item);
+
+  while (history.children.length > 6) {
+    history.removeChild(history.lastChild);
+  }
+}
+
+updateBalance();
+document.querySelector(".stakes button").classList.add("selected");
 </script>
 
 </body>
