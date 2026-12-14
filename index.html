@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BOTTLE SPINNER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #061329;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 1px solid #c49b38;
+}
+
+.logo {
+  color: #e8bd58;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #9eabc0;
+  font-size: 11px;
+  margin-top: 7px;
+  letter-spacing: 3px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+.wallet {
+  background: linear-gradient(135deg, #142e54, #091a35);
+  border: 1px solid #b9913b;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.wallet small {
+  color: #c4cddd;
+}
+
+.balance {
+  font-size: 32px;
+  font-weight: bold;
+  color: #f2c65b;
+  margin-top: 8px;
+}
+
+.game {
+  background: #0d2040;
+  border: 1px solid #243e63;
+  border-radius: 20px;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.game h2 {
+  color: #e8bd58;
+  letter-spacing: 2px;
+}
+
+.board {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 25px auto;
+  border-radius: 50%;
+  border: 5px solid #d9ac4c;
+  background: conic-gradient(
+    #1269a5 0deg 180deg,
+    #a87523 180deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: #f8e5a5;
+}
+
+.label {
+  position: absolute;
+  font-size: 21px;
+  font-weight: bold;
+  text-shadow: 1px 2px 4px black;
+}
+
+.up {
+  top: 35px;
+}
+
+.down {
+  bottom: 35px;
+}
+
+.bottle {
+  position: absolute;
+  font-size: 65px;
+  z-index: 2;
+  transition: transform 4s cubic-bezier(.12,.7,.15,1);
+  transform: rotate(0deg);
+}
+
+.stake-title {
+  color: #c5d0df;
+  margin: 20px 0 12px;
+}
+
+.stakes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stakes button {
+  background: #152d50;
+  border: 1px solid #bd963f;
+  color: white;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-weight: bold;
+}
+
+.stakes button.selected {
+  background: #c69a3e;
+  color: #07162d;
+}
+
+.choices {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.choice {
+  flex: 1;
+  padding: 17px 5px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+.choice:disabled,
+.spin:disabled {
+  opacity: .45;
+}
+
+.up-btn {
+  background: #0878bd;
+}
+
+.down-btn {
+  background: #b47b20;
+}
+
+.spin {
+  width: 100%;
+  margin-top: 20px;
+  padding: 17px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d5a33b, #f5d47b);
+  color: #07162d;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.result {
+  min-height: 55px;
+  margin-top: 20px;
+  color: #f2c65b;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.history {
+  margin-top: 25px;
+  background: #0d2040;
+  padding: 18px;
+  border-radius: 15px;
+}
+
+.history h3 {
+  color: #e8bd58;
+}
+
+.history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #263c5d;
+  font-size: 13px;
+  color: #c7d1df;
+}
+
+.note {
+  color: #8191a8;
+  text-align: center;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE BOTTLE SPINNER</div>
+  <div class="subtitle">SPIN • PLAY • WIN</div>
+</header>
+
+<div class="container">
+
+  <div class="wallet">
+    <small>DEMO WALLET BALANCE</small>
+    <div class="balance" id="balance">₦1,000</div>
+  </div>
+
+  <div class="game">
+
+    <h2>SPIN THE BOTTLE</h2>
+    <p>Choose your direction</p>
+
+    <div class="board">
+      <div class="label up">UP</div>
+      <div class="label down">DOWN</div>
+      <div class="bottle" id="bottle">🍾</div>
+    </div>
+
+    <div class="stake-title">SELECT YOUR DEMO STAKE</div>
+
+    <div class="stakes">
+      <button class="selected" data-stake="10">₦10</button>
+      <button data-stake="30">₦30</button>
+      <button data-stake="100">₦100</button>
+      <button data-stake="500">₦500</button>
+      <button data-stake="1000">₦1,000</button>
+    </div>
+
+    <div class="choices">
+      <button class="choice up-btn" id="upBtn">UP</button>
+      <button class="choice down-btn" id="downBtn">DOWN</button>
+    </div>
+
+    <button class="spin" id="spinBtn">SPIN BOTTLE</button>
+
+    <div class="result" id="result">
+      Select UP or DOWN to begin.
+    </div>
+
+  </div>
+
+  <div class="history">
+    <h3>RECENT GAMES</h3>
+    <div id="history">
+      No games played yet.
+    </div>
+  </div>
+
+  <div class="note">
+    DEMO GAME ONLY • VIRTUAL CREDITS HAVE NO CASH VALUE
+  </div>
+
+</div>
+
+<script>
+let balance = 1000;
+let stake = 10;
+let selection = "";
+let spinning = false;
+
+const balanceDisplay = document.getElementById("balance");
+const bottle = document.getElementById("bottle");
+const result = document.getElementById("result");
+const spinBtn = document.getElementById("spinBtn");
+const upBtn = document.getElementById("upBtn");
+const downBtn = document.getElementById("downBtn");
+const history = document.getElementById("history");
+
+function updateBalance() {
+  balanceDisplay.textContent =
+    "₦" + balance.toLocaleString("en-NG");
+}
+
+document.querySelectorAll("[data-stake]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (spinning) return;
+
+    stake = Number(button.dataset.stake);
+
+    document.querySelectorAll("[data-stake]").forEach(b => {
+      b.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    result.textContent = "Stake selected: ₦" + stake;
+  });
+});
+
+upBtn.addEventListener("click", () => {
+  if (spinning) return;
+  selection = "UP";
+  result.textContent = "You selected UP";
+});
+
+downBtn.addEventListener("click", () => {
+  if (spinning) return;
+  selection = "DOWN";
+  result.textContent = "You selected DOWN";
+});
+
+spinBtn.addEventListener("click", () => {
+
+  if (spinning) return;
+
+  if (!selection) {
+    result.textContent = "Please select UP or DOWN first.";
+    return;
+  }
+
+  if (stake > balance) {
+    result.textContent = "Insufficient demo balance.";
+    return;
+  }
+
+  spinning = true;
+  balance -= stake;
+  updateBalance();
+
+  spinBtn.disabled = true;
+  upBtn.disabled = true;
+  downBtn.disabled = true;
+
+  result.textContent = "Bottle spinning...";
+
+  const outcome = Math.random() < 0.5 ? "UP" : "DOWN";
+
+  const extra = Math.floor(Math.random() * 25);
+  const rotation = outcome === "UP"
+    ? 1800 + extra
+    : 1980 + extra;
+
+  bottle.style.transform = "rotate(" + rotation + "deg)";
+
+  setTimeout(() => {
+
+    let message;
+
+    if (selection === outcome) {
+      const winnings = stake * 2;
+      balance += winnings;
+      message = "YOU WON! +₦" + winnings;
+      result.style.color = "#55e6a5";
+    } else {
+      message = "YOU LOST! Result: " + outcome;
+      result.style.color = "#ff7777";
+    }
+
+    updateBalance();
+    result.textContent = message;
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.textContent =
+      "Your choice: " + selection +
+      " | Result: " + outcome +
+      " | Stake: ₦" + stake +
+      " | " + (selection === outcome ? "WIN" : "LOSS");
+
+    if (history.textContent === "No games played yet.") {
+      history.textContent = "";
+    }
+
+    history.prepend(item);
+
+    selection = "";
+    spinning = false;
+
+    spinBtn.disabled = false;
+    upBtn.disabled = false;
+    downBtn.disabled = false;
+
+  }, 4200);
+
+});
+</script>
+
+</body>
+</html>
