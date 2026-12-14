@@ -6,11 +6,7 @@
 <title>THE BOTTLE SPINNER</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: Arial, sans-serif;
@@ -20,15 +16,9 @@ body {
   padding: 12px;
 }
 
-.container {
-  max-width: 440px;
-  margin: auto;
-}
+.container { max-width: 440px; margin: auto; }
 
-header {
-  text-align: center;
-  margin-bottom: 12px;
-}
+header { text-align: center; margin-bottom: 12px; }
 
 header h1 {
   color: #e8bd60;
@@ -36,38 +26,22 @@ header h1 {
   letter-spacing: 2px;
 }
 
-header p {
-  color: #b9c8dc;
-  font-size: 12px;
-  margin-top: 5px;
-}
+header p { color: #b9c8dc; font-size: 12px; margin-top: 5px; }
 
 .card {
-  background: rgba(13, 34, 65, .96);
+  background: rgba(13,34,65,.96);
   border: 1px solid rgba(232,189,96,.35);
   border-radius: 15px;
   padding: 14px;
   margin-bottom: 11px;
 }
 
-.balance {
-  text-align: center;
-  padding: 10px;
-}
-
-.balance small {
-  color: #aabbd2;
-  font-size: 11px;
-}
-
-.balance h2 {
-  color: #e8bd60;
-  font-size: 27px;
-  margin-top: 4px;
-}
+.balance { text-align: center; padding: 10px; }
+.balance small { color: #aabbd2; font-size: 11px; }
+.balance h2 { color: #e8bd60; font-size: 27px; margin-top: 4px; }
 
 .arena {
-  height: 245px;
+  height: 220px;
   border-radius: 15px;
   border: 1px solid rgba(232,189,96,.45);
   background: radial-gradient(ellipse, #254a72, #102b4c 65%, #081a32);
@@ -85,67 +59,55 @@ header p {
   height: 50%;
   display: flex;
   justify-content: center;
+  color: #e8bd60;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 3px;
-  color: #e8bd60;
   pointer-events: none;
 }
 
-.zone.up {
-  top: 0;
-  align-items: flex-start;
-  padding-top: 12px;
-}
-
-.zone.down {
-  bottom: 0;
-  align-items: flex-end;
-  padding-bottom: 12px;
-}
+.zone.up { top: 0; align-items: flex-start; padding-top: 10px; }
+.zone.down { bottom: 0; align-items: flex-end; padding-bottom: 10px; }
 
 .middle-line {
   position: absolute;
-  left: 7%;
-  width: 86%;
+  left: 5%;
+  width: 90%;
   height: 2px;
-  background: #f3d58e;
   top: 50%;
+  background: #f3d58e;
   box-shadow: 0 0 8px rgba(243,213,142,.5);
 }
 
 .bottle-stage {
   width: 180px;
   height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .bottle {
   width: 150px;
   height: 44px;
-  transform: rotate(-90deg);
+  transform: rotate(0deg);
   transform-origin: center;
   will-change: transform;
   filter: drop-shadow(0 7px 5px rgba(0,0,0,.4));
 }
 
-.bottle svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
+.bottle svg { width: 100%; height: 100%; overflow: visible; }
 
 .result {
   text-align: center;
   color: #e8bd60;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 13px;
   min-height: 20px;
-  margin-top: 12px;
+  line-height: 1.4;
+  margin-top: 11px;
 }
 
 .section-title {
@@ -155,11 +117,7 @@ header p {
   font-weight: bold;
 }
 
-.stakes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
+.stakes { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
 
 button {
   cursor: pointer;
@@ -170,8 +128,7 @@ button {
   font-size: 13px;
 }
 
-.stakes button,
-.choice button {
+.stakes button, .choice button {
   background: #183b65;
   color: white;
   border: 1px solid #41658c;
@@ -183,42 +140,27 @@ button.selected {
   border-color: #f5d27f;
 }
 
-.choice {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.choice button {
-  padding: 14px;
-  font-size: 16px;
-}
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice button { padding: 14px; font-size: 16px; }
 
 #spinButton {
   width: 100%;
-  background: linear-gradient(135deg, #f1d083, #c18b2d);
+  background: linear-gradient(135deg,#f1d083,#c18b2d);
   color: #14233a;
   font-size: 16px;
   padding: 15px;
   margin-top: 12px;
 }
 
-#spinButton:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
+#spinButton:disabled { opacity: .55; cursor: not-allowed; }
 
-.history {
-  list-style: none;
-  color: #c6d3e4;
-  font-size: 12px;
-}
-
+.history { list-style: none; color: #c6d3e4; font-size: 12px; }
 .history li {
   padding: 8px 0;
   border-bottom: 1px solid rgba(255,255,255,.08);
   display: flex;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .disclaimer {
@@ -246,7 +188,6 @@ button.selected {
 
 <div class="card">
   <div class="arena">
-
     <div class="zone up">UP</div>
     <div class="zone down">DOWN</div>
     <div class="middle-line"></div>
@@ -271,16 +212,13 @@ button.selected {
           <rect x="0" y="25" width="25" height="20" rx="4"
             fill="#c99b42" stroke="#f8dda0" stroke-width="2"/>
 
-          <rect x="0" y="23" width="9" height="24"
-            rx="2" fill="#e8bd60"/>
+          <rect x="0" y="23" width="9" height="24" rx="2" fill="#e8bd60"/>
 
-          <rect x="130" y="15" width="78" height="40"
-            rx="5" fill="#102a4b" stroke="#f5d58c" stroke-width="2"/>
+          <rect x="130" y="15" width="78" height="40" rx="5"
+            fill="#102a4b" stroke="#f5d58c" stroke-width="2"/>
 
           <text x="169" y="39" text-anchor="middle"
-            font-size="10" font-weight="bold" fill="#f5d58c">
-            SPINNER
-          </text>
+            font-size="10" font-weight="bold" fill="#f5d58c">SPINNER</text>
         </svg>
       </div>
     </div>
@@ -302,12 +240,10 @@ button.selected {
 
 <div class="card">
   <div class="section-title">CHOOSE YOUR DIRECTION</div>
-
   <div class="choice">
     <button onclick="selectDirection('UP',this)">UP</button>
     <button onclick="selectDirection('DOWN',this)">DOWN</button>
   </div>
-
   <button id="spinButton" onclick="spin()">SPIN BOTTLE</button>
 </div>
 
@@ -343,27 +279,50 @@ function updateBalance() {
 
 function selectStake(amount, button) {
   if (spinning) return;
-
   stake = amount;
-
   document.querySelectorAll(".stakes button").forEach(b =>
     b.classList.remove("selected")
   );
-
   button.classList.add("selected");
 }
 
 function selectDirection(value, button) {
   if (spinning) return;
-
   direction = value;
-
   document.querySelectorAll(".choice button").forEach(b =>
     b.classList.remove("selected")
   );
-
   button.classList.add("selected");
   result.textContent = "Your choice: " + value;
+}
+
+/*
+  Bottle neck points left in its original SVG.
+  +90 degrees points UP.
+  -90 degrees points DOWN.
+  0 or 180 degrees points along the middle line.
+*/
+
+function classifyAngle(angle) {
+  const normalized = ((angle % 360) + 360) % 360;
+
+  const distance = (a, b) => {
+    const difference = Math.abs(a - b);
+    return Math.min(difference, 360 - difference);
+  };
+
+  const upDistance = distance(normalized, 90);
+  const downDistance = distance(normalized, 270);
+  const middleDistance = Math.min(
+    distance(normalized, 0),
+    distance(normalized, 180)
+  );
+
+  if (middleDistance < upDistance && middleDistance < downDistance) {
+    return "MIDDLE";
+  }
+
+  return upDistance < downDistance ? "UP" : "DOWN";
 }
 
 function spin() {
@@ -386,36 +345,40 @@ function spin() {
   balance -= stake;
   updateBalance();
 
-  // Three possible landing areas:
-  // UP zone, DOWN zone, or the middle dividing line.
-  const random = Math.random();
+  /*
+    Choose a final physical angle.
+    The outcome is classified from this exact angle.
+    UP and DOWN occupy opposite halves.
+    The middle-line zones are losing areas.
+  */
 
-  let outcome;
+  const random = Math.random();
   let finalAngle;
 
   if (random < 0.40) {
-    outcome = "UP";
-    finalAngle = -90 + (Math.random() * 40 - 20);
+    finalAngle = 90 + (Math.random() * 50 - 25);
   } else if (random < 0.80) {
-    outcome = "DOWN";
-    finalAngle = 90 + (Math.random() * 40 - 20);
+    finalAngle = 270 + (Math.random() * 50 - 25);
+  } else if (random < 0.90) {
+    finalAngle = Math.random() * 24 - 12;
   } else {
-    outcome = "MIDDLE";
-    finalAngle = Math.random() < 0.5
-      ? Math.random() * 30 - 15
-      : 180 + (Math.random() * 30 - 15);
+    finalAngle = 180 + (Math.random() * 24 - 12);
   }
 
+  const outcome = classifyAngle(finalAngle);
   const fullTurns = 6 + Math.floor(Math.random() * 4);
   const targetAngle = fullTurns * 360 + finalAngle;
 
   if (bottleAnimation) {
     bottleAnimation.cancel();
+    bottleAnimation = null;
   }
+
+  bottle.style.transform = "rotate(0deg)";
 
   bottleAnimation = bottle.animate(
     [
-      { transform: "rotate(-90deg)" },
+      { transform: "rotate(0deg)" },
       { transform: `rotate(${targetAngle}deg)` }
     ],
     {
@@ -429,26 +392,31 @@ function spin() {
     bottle.style.transform = `rotate(${finalAngle}deg)`;
     bottleAnimation.cancel();
     bottleAnimation = null;
-
     finishGame(outcome);
   };
+
+  bottleAnimation.oncancel = () => {};
 }
 
 function finishGame(outcome) {
+  let message;
   let status;
 
   if (outcome === "MIDDLE") {
-    status = "BOTH LOSE — BOTTLE LANDED ON THE MIDDLE LINE.";
+    message = "MIDDLE LINE! BOTH UP AND DOWN LOSE.";
+    status = "BOTH LOSE";
   } else if (direction === outcome) {
-    const prize = stake * 2;
-    balance += prize;
-    status = outcome + " — YOU WON " +
-      "₦" + prize.toLocaleString("en-NG") + " DEMO CREDITS!";
+    const totalReturn = stake * 2;
+    balance += totalReturn;
+    message = outcome + "! YOU WON ₦" +
+      totalReturn.toLocaleString("en-NG") + " DEMO CREDITS.";
+    status = "WON";
   } else {
-    status = outcome + " — YOU LOST THIS ROUND.";
+    message = outcome + "! YOU LOST THIS ROUND.";
+    status = "LOST";
   }
 
-  result.textContent = status;
+  result.textContent = message;
   updateBalance();
   addHistory(outcome, status);
 
@@ -465,16 +433,13 @@ function addHistory(outcome, status) {
   }
 
   const item = document.createElement("li");
-
   const left = document.createElement("span");
-  left.textContent = outcome;
-
   const right = document.createElement("span");
+
+  left.textContent = outcome;
   right.textContent = status;
 
-  item.appendChild(left);
-  item.appendChild(right);
-
+  item.append(left, right);
   history.prepend(item);
 
   while (history.children.length > 5) {
