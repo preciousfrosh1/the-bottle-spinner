@@ -23,6 +23,7 @@ const pool = new Pool({
     : false
 });
 
+// CORS
 app.use((req, res, next) => {
   const allowedOrigin = process.env.FRONTEND_ORIGIN || "*";
 
@@ -40,7 +41,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// DATABASE INITIALIZATION AND MIGRATIONS
+// DATABASE INITIALIZATION
 async function initializeDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS players (
@@ -77,20 +78,22 @@ async function initializeDatabase() {
       id BIGSERIAL PRIMARY KEY,
       player_id INTEGER REFERENCES players(id),
       choice VARCHAR(10),
+      selected_option VARCHAR(10),
       stake BIGINT,
       result VARCHAR(10),
       outcome VARCHAR(10),
       balance_before BIGINT,
       balance_after BIGINT,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `);
 
-  // Add missing columns to existing game_rounds tables.
+  // Add missing columns to older game_rounds tables.
   await pool.query(`
     ALTER TABLE game_rounds
       ADD COLUMN IF NOT EXISTS player_id INTEGER REFERENCES players(id),
       ADD COLUMN IF NOT EXISTS choice VARCHAR(10),
+      ADD COLUMN IF NOT EXISTS selected_option VARCHAR(10),
       ADD COLUMN IF NOT EXISTS stake BIGINT,
       ADD COLUMN IF NOT EXISTS result VARCHAR(10),
       ADD COLUMN IF NOT EXISTS outcome VARCHAR(10),
@@ -102,6 +105,7 @@ async function initializeDatabase() {
   console.log("Database initialization and migrations completed.");
 }
 
+// TOKEN
 function createToken(player) {
   return jwt.sign(
     { playerId: player.id },
@@ -110,14 +114,18 @@ function createToken(player) {
   );
 }
 
+// AUTHENTICATION
 function authenticate(req, res, next) {
   const header = req.headers.authorization || "";
+
   const token = header.startsWith("Bearer ")
     ? header.slice(7)
     : null;
 
   if (!token) {
-    return res.status(401).json({ error: "Please log in." });
+    return res.status(401).json({
+      error: "Please log in."
+    });
   }
 
   try {
@@ -131,13 +139,14 @@ function authenticate(req, res, next) {
   }
 }
 
+// RESULT CLASSIFICATION
 function classifyAngle(angle) {
   if (angle <= 75 || angle >= 285) return "UP";
   if (angle >= 105 && angle <= 255) return "DOWN";
   return "MIDDLE";
 }
 
-// HOME
+// API HOME
 app.get("/", (req, res) => {
   res.json({
     name: "The Bottle Spinner API",
@@ -188,7 +197,8 @@ app.post("/api/register", async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 12);
 
     const result = await pool.query(
-      `INSERT INTO players (email, password_hash, demo_balance)
+      `INSERT INTO players
+       (email, password_hash, demo_balance)
        VALUES ($1, $2, 1000)
        RETURNING id, email, demo_balance`,
       [email, passwordHash]
@@ -366,6 +376,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
       });
     }
 
+    // Generate the result on the server.
     const angle = crypto.randomInt(0, 36000) / 100;
     const result = classifyAngle(angle);
 
@@ -384,11 +395,20 @@ app.post("/api/spin", authenticate, async (req, res) => {
       [balanceAfter, req.playerId]
     );
 
+    // Save selection in both legacy and current column names.
     const roundResult = await client.query(
       `INSERT INTO game_rounds
-       (player_id, choice, stake, result, outcome,
-        balance_before, balance_after)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       (
+         player_id,
+         choice,
+         selected_option,
+         stake,
+         result,
+         outcome,
+         balance_before,
+         balance_after
+       )
+       VALUES ($1, $2, $2, $3, $4, $5, $6, $7, $8)
        RETURNING id, created_at`,
       [
         req.playerId,
@@ -408,6 +428,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
       round: {
         id: roundResult.rows[0].id,
         choice,
+        selectedOption: choice,
         stake,
         result,
         outcome,
