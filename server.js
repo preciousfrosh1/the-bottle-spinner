@@ -23,11 +23,15 @@ const pool = new Pool({
     : false
 });
 
-// Basic CORS support for the game frontend.
+// Basic CORS support.
 app.use((req, res, next) => {
   const allowedOrigin = process.env.FRONTEND_ORIGIN || "*";
+
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization"
+  );
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
 
   if (req.method === "OPTIONS") {
@@ -37,6 +41,7 @@ app.use((req, res, next) => {
   next();
 });
 
+// Create tables and update existing database structure.
 async function initializeDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS players (
@@ -82,7 +87,14 @@ async function initializeDatabase() {
     )
   `);
 
-  console.log("Database tables are ready.");
+  // IMPORTANT: Migrate existing game_rounds tables.
+  // CREATE TABLE IF NOT EXISTS does not add missing columns.
+  await pool.query(`
+    ALTER TABLE game_rounds
+    ADD COLUMN IF NOT EXISTS choice VARCHAR(10)
+  `);
+
+  console.log("Database tables and migrations are ready.");
 }
 
 function createToken(player) {
@@ -95,6 +107,7 @@ function createToken(player) {
 
 function authenticate(req, res, next) {
   const header = req.headers.authorization || "";
+
   const token = header.startsWith("Bearer ")
     ? header.slice(7)
     : null;
@@ -108,7 +121,9 @@ function authenticate(req, res, next) {
     req.playerId = decoded.playerId;
     next();
   } catch (error) {
-    return res.status(401).json({ error: "Invalid or expired login." });
+    return res.status(401).json({
+      error: "Invalid or expired login."
+    });
   }
 }
 
@@ -118,7 +133,7 @@ function classifyAngle(angle) {
   return "MIDDLE";
 }
 
-// API information
+// API information.
 app.get("/", (req, res) => {
   res.json({
     name: "The Bottle Spinner API",
@@ -126,7 +141,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check
+// Health check.
 app.get("/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
@@ -136,6 +151,8 @@ app.get("/health", async (req, res) => {
       database: "connected"
     });
   } catch (error) {
+    console.error("Health check error:", error.message);
+
     res.status(500).json({
       status: "unhealthy",
       database: "disconnected"
@@ -143,14 +160,19 @@ app.get("/health", async (req, res) => {
   }
 });
 
-// Register account
+// Register account.
 app.post("/api/register", async (req, res) => {
   try {
-    const email = String(req.body.email || "").trim().toLowerCase();
+    const email = String(req.body.email || "")
+      .trim()
+      .toLowerCase();
+
     const password = String(req.body.password || "");
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({ error: "Enter a valid email address." });
+      return res.status(400).json({
+        error: "Enter a valid email address."
+      });
     }
 
     if (password.length < 8 || password.length > 128) {
@@ -188,14 +210,20 @@ app.post("/api/register", async (req, res) => {
     }
 
     console.error("Registration error:", error.message);
-    res.status(500).json({ error: "Unable to create account." });
+
+    res.status(500).json({
+      error: "Unable to create account."
+    });
   }
 });
 
-// Log in
+// Login.
 app.post("/api/login", async (req, res) => {
   try {
-    const email = String(req.body.email || "").trim().toLowerCase();
+    const email = String(req.body.email || "")
+      .trim()
+      .toLowerCase();
+
     const password = String(req.body.password || "");
 
     const result = await pool.query(
@@ -236,11 +264,14 @@ app.post("/api/login", async (req, res) => {
 
   } catch (error) {
     console.error("Login error:", error.message);
-    res.status(500).json({ error: "Unable to log in." });
+
+    res.status(500).json({
+      error: "Unable to log in."
+    });
   }
 });
 
-// Get logged-in player's details
+// Get logged-in player's details.
 app.get("/api/me", authenticate, async (req, res) => {
   try {
     const result = await pool.query(
@@ -251,7 +282,9 @@ app.get("/api/me", authenticate, async (req, res) => {
     );
 
     if (result.rows.length === 0) {
-      return res.status(404).json({ error: "Player not found." });
+      return res.status(404).json({
+        error: "Player not found."
+      });
     }
 
     const player = result.rows[0];
@@ -266,11 +299,14 @@ app.get("/api/me", authenticate, async (req, res) => {
 
   } catch (error) {
     console.error("Profile error:", error.message);
-    res.status(500).json({ error: "Unable to retrieve player." });
+
+    res.status(500).json({
+      error: "Unable to retrieve player."
+    });
   }
 });
 
-// Process a game round securely on the server
+// Process a game round on the server.
 app.post("/api/spin", authenticate, async (req, res) => {
   const choice = String(req.body.choice || "").toUpperCase();
   const stake = Number(req.body.stake);
@@ -291,9 +327,11 @@ app.post("/api/spin", authenticate, async (req, res) => {
     });
   }
 
-  const client = await pool.connect();
+  let client;
 
   try {
+    client = await pool.connect();
+
     await client.query("BEGIN");
 
     const playerResult = await client.query(
@@ -306,19 +344,25 @@ app.post("/api/spin", authenticate, async (req, res) => {
 
     if (playerResult.rows.length === 0) {
       await client.query("ROLLBACK");
-      return res.status(404).json({ error: "Player not found." });
+
+      return res.status(404).json({
+        error: "Player not found."
+      });
     }
 
-    const balanceBefore = Number(playerResult.rows[0].demo_balance);
+    const balanceBefore = Number(
+      playerResult.rows[0].demo_balance
+    );
 
     if (stake > balanceBefore) {
       await client.query("ROLLBACK");
+
       return res.status(400).json({
         error: "Insufficient demo balance."
       });
     }
 
-    // Generate the result on the server, not in the browser.
+    // Generate result on the server.
     const angle = crypto.randomInt(0, 36000) / 100;
     const result = classifyAngle(angle);
 
@@ -372,15 +416,24 @@ app.post("/api/spin", authenticate, async (req, res) => {
     });
 
   } catch (error) {
-    await client.query("ROLLBACK");
+    if (client) {
+      await client.query("ROLLBACK").catch(() => {});
+    }
+
     console.error("Spin error:", error.message);
-    res.status(500).json({ error: "Unable to process this round." });
+
+    res.status(500).json({
+      error: "Unable to process this round."
+    });
 
   } finally {
-    client.release();
+    if (client) {
+      client.release();
+    }
   }
 });
 
+// Start server after database initialization.
 initializeDatabase()
   .then(() => {
     app.listen(PORT, () => {
@@ -388,6 +441,10 @@ initializeDatabase()
     });
   })
   .catch(error => {
-    console.error("Database initialization failed:", error.message);
+    console.error(
+      "Database initialization failed:",
+      error.message
+    );
+
     process.exit(1);
   });
