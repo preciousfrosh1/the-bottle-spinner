@@ -23,7 +23,6 @@ const pool = new Pool({
     : false
 });
 
-// Basic CORS support.
 app.use((req, res, next) => {
   const allowedOrigin = process.env.FRONTEND_ORIGIN || "*";
 
@@ -41,7 +40,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// Create tables and update existing database structure.
+// DATABASE INITIALIZATION AND MIGRATIONS
 async function initializeDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS players (
@@ -76,25 +75,31 @@ async function initializeDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS game_rounds (
       id BIGSERIAL PRIMARY KEY,
-      player_id INTEGER NOT NULL REFERENCES players(id),
-      choice VARCHAR(10) NOT NULL,
-      stake BIGINT NOT NULL,
-      result VARCHAR(10) NOT NULL,
-      outcome VARCHAR(10) NOT NULL,
-      balance_before BIGINT NOT NULL,
-      balance_after BIGINT NOT NULL,
+      player_id INTEGER REFERENCES players(id),
+      choice VARCHAR(10),
+      stake BIGINT,
+      result VARCHAR(10),
+      outcome VARCHAR(10),
+      balance_before BIGINT,
+      balance_after BIGINT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
 
-  // IMPORTANT: Migrate existing game_rounds tables.
-  // CREATE TABLE IF NOT EXISTS does not add missing columns.
+  // Add missing columns to existing game_rounds tables.
   await pool.query(`
     ALTER TABLE game_rounds
-    ADD COLUMN IF NOT EXISTS choice VARCHAR(10)
+      ADD COLUMN IF NOT EXISTS player_id INTEGER REFERENCES players(id),
+      ADD COLUMN IF NOT EXISTS choice VARCHAR(10),
+      ADD COLUMN IF NOT EXISTS stake BIGINT,
+      ADD COLUMN IF NOT EXISTS result VARCHAR(10),
+      ADD COLUMN IF NOT EXISTS outcome VARCHAR(10),
+      ADD COLUMN IF NOT EXISTS balance_before BIGINT,
+      ADD COLUMN IF NOT EXISTS balance_after BIGINT,
+      ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW()
   `);
 
-  console.log("Database tables and migrations are ready.");
+  console.log("Database initialization and migrations completed.");
 }
 
 function createToken(player) {
@@ -107,7 +112,6 @@ function createToken(player) {
 
 function authenticate(req, res, next) {
   const header = req.headers.authorization || "";
-
   const token = header.startsWith("Bearer ")
     ? header.slice(7)
     : null;
@@ -133,7 +137,7 @@ function classifyAngle(angle) {
   return "MIDDLE";
 }
 
-// API information.
+// HOME
 app.get("/", (req, res) => {
   res.json({
     name: "The Bottle Spinner API",
@@ -141,7 +145,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check.
+// HEALTH CHECK
 app.get("/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
@@ -151,7 +155,7 @@ app.get("/health", async (req, res) => {
       database: "connected"
     });
   } catch (error) {
-    console.error("Health check error:", error.message);
+    console.error("Health error:", error.message);
 
     res.status(500).json({
       status: "unhealthy",
@@ -160,7 +164,7 @@ app.get("/health", async (req, res) => {
   }
 });
 
-// Register account.
+// REGISTER
 app.post("/api/register", async (req, res) => {
   try {
     const email = String(req.body.email || "")
@@ -217,7 +221,7 @@ app.post("/api/register", async (req, res) => {
   }
 });
 
-// Login.
+// LOGIN
 app.post("/api/login", async (req, res) => {
   try {
     const email = String(req.body.email || "")
@@ -271,7 +275,7 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-// Get logged-in player's details.
+// PLAYER PROFILE
 app.get("/api/me", authenticate, async (req, res) => {
   try {
     const result = await pool.query(
@@ -306,7 +310,7 @@ app.get("/api/me", authenticate, async (req, res) => {
   }
 });
 
-// Process a game round on the server.
+// SPIN GAME
 app.post("/api/spin", authenticate, async (req, res) => {
   const choice = String(req.body.choice || "").toUpperCase();
   const stake = Number(req.body.stake);
@@ -362,7 +366,6 @@ app.post("/api/spin", authenticate, async (req, res) => {
       });
     }
 
-    // Generate result on the server.
     const angle = crypto.randomInt(0, 36000) / 100;
     const result = classifyAngle(angle);
 
@@ -433,7 +436,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
   }
 });
 
-// Start server after database initialization.
+// START SERVER
 initializeDatabase()
   .then(() => {
     app.listen(PORT, () => {
