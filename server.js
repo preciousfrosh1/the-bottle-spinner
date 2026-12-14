@@ -88,7 +88,7 @@ async function initializeDatabase() {
     )
   `);
 
-  // Add missing columns to older game_rounds tables.
+  // Migrate older game_rounds tables.
   await pool.query(`
     ALTER TABLE game_rounds
       ADD COLUMN IF NOT EXISTS player_id INTEGER REFERENCES players(id),
@@ -376,7 +376,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
       });
     }
 
-    // Generate the result on the server.
+    // Generate result on the server.
     const angle = crypto.randomInt(0, 36000) / 100;
     const result = classifyAngle(angle);
 
@@ -395,7 +395,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
       [balanceAfter, req.playerId]
     );
 
-    // Save selection in both legacy and current column names.
+    // Save the selection in both column names.
     const roundResult = await client.query(
       `INSERT INTO game_rounds
        (
@@ -408,7 +408,7 @@ app.post("/api/spin", authenticate, async (req, res) => {
          balance_before,
          balance_after
        )
-       VALUES ($1, $2, $2, $3, $4, $5, $6, $7, $8)
+       VALUES ($1, $2, $2, $3, $4, $5, $6, $7)
        RETURNING id, created_at`,
       [
         req.playerId,
