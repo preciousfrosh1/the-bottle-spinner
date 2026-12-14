@@ -7,350 +7,174 @@
 
 <style>
 :root {
-  --gold: #d8b45b;
-  --gold-light: #f5df9a;
-  --green: #36d889;
-  --red: #f05b65;
+  --gold:#d8b45b;
+  --gold-light:#f5df9a;
+  --green:#36d889;
+  --red:#f05b65;
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  padding: 10px;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 15%, #292015, #101010 48%, #070707);
-  color: #f7f3e9;
-  font-family: Arial, sans-serif;
+  margin:0;padding:10px;min-height:100vh;
+  background:radial-gradient(ellipse at 50% 15%,#292015,#101010 48%,#070707);
+  color:#f7f3e9;font-family:Arial,sans-serif;
 }
-
-.app {
-  width: 100%;
-  max-width: 440px;
-  margin: auto;
-}
-
+.app { width:100%;max-width:440px;margin:auto; }
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;
 }
-
 .brand {
-  color: var(--gold-light);
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+  color:var(--gold-light);font-size:19px;font-weight:900;
+  letter-spacing:1.5px;
 }
-
 .brand small {
-  display: block;
-  color: #999;
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin-top: 3px;
+  display:block;color:#999;font-size:9px;
+  letter-spacing:3px;margin-top:3px;
 }
-
-button { cursor: pointer; }
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+button { cursor:pointer; }
+button:disabled { opacity:.5;cursor:not-allowed; }
+.music-btn,.auth-tab {
+  background:#211b10;color:var(--gold-light);
+  border:1px solid #755d2e;border-radius:20px;
+  padding:9px 12px;font-size:11px;
 }
-
-.music-btn {
-  background: #211b10;
-  color: var(--gold-light);
-  border: 1px solid #755d2e;
-  border-radius: 20px;
-  padding: 9px 12px;
-  font-size: 11px;
+.auth-panel,.balance,.game-panel,.history {
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #403522;border-radius:15px;padding:13px;
+  margin-bottom:10px;
 }
-
+.auth-panel h2 {
+  color:var(--gold-light);font-size:14px;
+  letter-spacing:2px;text-align:center;
+}
+.auth-tabs { display:flex;gap:8px;margin-bottom:12px; }
+.auth-tab { flex:1;border-radius:8px; }
+.auth-tab.active { background:#604b20;border-color:var(--gold-light); }
+.auth-panel label {
+  display:block;color:#aaa;font-size:11px;margin:10px 0 5px;
+}
+.auth-panel input {
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid #65512d;background:#111;
+  color:var(--gold-light);font-size:16px;
+}
+.auth-action,.spin-btn {
+  width:100%;margin-top:12px;border:0;border-radius:11px;
+  padding:14px;background:linear-gradient(110deg,#9b762e,#f1d68a,#a47c32);
+  color:#17120a;font-size:14px;font-weight:900;letter-spacing:1px;
+}
+.auth-message {
+  min-height:20px;color:var(--gold-light);
+  font-size:12px;text-align:center;margin-top:9px;
+}
 .balance {
-  background: linear-gradient(110deg, #1b1710, #292116);
-  border: 1px solid #715b30;
-  border-radius: 13px;
-  padding: 11px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+  background:linear-gradient(110deg,#1b1710,#292116);
+  border-color:#715b30;border-radius:13px;
+  padding:11px 15px;display:flex;justify-content:space-between;
+  align-items:center;
 }
-
-.balance span {
-  color: #aaa;
-  font-size: 11px;
+.balance span { color:#aaa;font-size:11px; }
+.balance strong { color:var(--gold-light);font-size:20px; }
+.logout-btn {
+  background:transparent;color:#d8b45b;
+  border:1px solid #65512d;border-radius:8px;
+  padding:7px;font-size:10px;
 }
-
-.balance strong {
-  color: var(--gold-light);
-  font-size: 20px;
-}
-
-.game-panel {
-  background: linear-gradient(145deg, #191919, #101010);
-  border: 1px solid #403522;
-  border-radius: 17px;
-  padding: 12px;
-  text-align: center;
-}
-
+.balance-right { display:flex;align-items:center;gap:9px; }
+.game-panel { text-align:center; }
 .game-title {
-  color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin: 2px 0 8px;
+  color:var(--gold-light);font-size:12px;
+  letter-spacing:3px;margin:2px 0 8px;
 }
-
 .arena {
-  height: 205px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border-radius: 13px;
-  border: 1px solid #493a20;
-  background: radial-gradient(ellipse, #292116, #17130e 55%, #0c0c0c);
+  height:205px;position:relative;display:flex;
+  justify-content:center;align-items:center;overflow:hidden;
+  border-radius:13px;border:1px solid #493a20;
+  background:radial-gradient(ellipse,#292116,#17130e 55%,#0c0c0c);
 }
-
 .zone {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  pointer-events: none;
+  position:absolute;left:0;width:100%;height:50%;
+  display:flex;justify-content:center;align-items:center;
+  font-size:11px;font-weight:900;letter-spacing:3px;
+  pointer-events:none;
 }
-
-.zone-up {
-  top: 0;
-  color: var(--green);
-  background: linear-gradient(#36d88918, transparent);
-}
-
-.zone-down {
-  bottom: 0;
-  color: var(--red);
-  background: linear-gradient(transparent, #f05b6518);
-}
-
+.zone-up { top:0;color:var(--green);background:linear-gradient(#36d88918,transparent); }
+.zone-down { bottom:0;color:var(--red);background:linear-gradient(transparent,#f05b6518); }
 .middle-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--gold);
-  box-shadow: 0 0 8px var(--gold);
-  z-index: 1;
+  position:absolute;left:0;right:0;top:50%;height:1px;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);z-index:1;
 }
-
 .middle-label {
-  position: absolute;
-  right: 8px;
-  top: calc(50% - 10px);
-  background: #211b10;
-  color: var(--gold-light);
-  border: 1px solid #8c713d;
-  border-radius: 5px;
-  padding: 3px 6px;
-  font-size: 8px;
-  letter-spacing: 1px;
-  z-index: 4;
+  position:absolute;right:8px;top:calc(50% - 10px);
+  background:#211b10;color:var(--gold-light);
+  border:1px solid #8c713d;border-radius:5px;
+  padding:3px 6px;font-size:8px;letter-spacing:1px;z-index:4;
 }
-
 .bottle-wrap {
-  width: 74px;
-  height: 155px;
-  position: relative;
-  z-index: 2;
-  transform: rotate(0deg);
-  transition: transform 4.5s cubic-bezier(.12,.72,.12,1);
+  width:74px;height:155px;position:relative;z-index:2;
+  transform:rotate(0deg);
+  transition:transform 4.5s cubic-bezier(.12,.72,.12,1);
 }
-
-.bottle {
-  width: 74px;
-  height: 155px;
-  filter: drop-shadow(0 5px 12px #000);
-}
-
+.bottle { width:74px;height:155px;filter:drop-shadow(0 5px 12px #000); }
 .pointer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold-light);
-  box-shadow: 0 0 12px var(--gold);
-  transform: translate(-50%, -50%);
-  z-index: 3;
+  position:absolute;top:50%;left:50%;width:4px;height:4px;
+  border-radius:50%;background:var(--gold-light);
+  box-shadow:0 0 12px var(--gold);transform:translate(-50%,-50%);z-index:3;
 }
-
 .status {
-  min-height: 24px;
-  margin: 9px 0 4px;
-  color: var(--gold-light);
-  font-size: 13px;
-  font-weight: bold;
+  min-height:24px;margin:9px 0 4px;
+  color:var(--gold-light);font-size:13px;font-weight:bold;
 }
-
-.choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 10px;
-}
-
+.choices { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px; }
 .choice {
-  background: #171717;
-  color: #eee;
-  border: 1px solid #514326;
-  border-radius: 11px;
-  padding: 12px 5px;
-  font-size: 16px;
-  font-weight: 900;
+  background:#171717;color:#eee;border:1px solid #514326;
+  border-radius:11px;padding:12px 5px;font-size:16px;font-weight:900;
 }
-
 .choice span {
-  display: block;
-  color: #b99a53;
-  font-size: 10px;
-  margin-top: 4px;
-  letter-spacing: 1px;
+  display:block;color:#b99a53;font-size:10px;
+  margin-top:4px;letter-spacing:1px;
 }
-
-.choice.selected {
-  background: linear-gradient(135deg, #604b20, #302513);
-  border: 1px solid var(--gold-light);
-}
-
+.choice.selected { background:linear-gradient(135deg,#604b20,#302513);border-color:var(--gold-light); }
 .section-label {
-  color: #aaa;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin: 13px 0 7px;
-  text-align: left;
+  color:#aaa;font-size:10px;letter-spacing:2px;
+  margin:13px 0 7px;text-align:left;
 }
-
-.stakes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-
+.stakes { display:grid;grid-template-columns:repeat(5,1fr);gap:6px; }
 .stake {
-  background: #171717;
-  color: #ddd;
-  border: 1px solid #403a2d;
-  border-radius: 8px;
-  padding: 10px 2px;
-  font-size: 11px;
-  font-weight: bold;
+  background:#171717;color:#ddd;border:1px solid #403a2d;
+  border-radius:8px;padding:10px 2px;font-size:11px;font-weight:bold;
 }
-
-.stake.selected {
-  color: #17120a;
-  background: var(--gold-light);
-  border-color: var(--gold-light);
-}
-
-.custom-wrap {
-  margin-top: 9px;
-  text-align: left;
-}
-
+.stake.selected { color:#17120a;background:var(--gold-light);border-color:var(--gold-light); }
+.custom-wrap { margin-top:9px;text-align:left; }
 .custom-wrap label {
-  display: block;
-  color: #aaa;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 5px;
+  display:block;color:#aaa;font-size:10px;
+  letter-spacing:1px;margin-bottom:5px;
 }
-
 .custom-wrap input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 9px;
-  border: 1px solid #65512d;
-  background: #111;
-  color: var(--gold-light);
-  font-size: 16px;
-  outline: none;
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid #65512d;background:#111;
+  color:var(--gold-light);font-size:16px;outline:none;
 }
-
-.custom-wrap input:focus {
-  border-color: var(--gold-light);
-}
-
-.spin-btn {
-  width: 100%;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 11px;
-  padding: 14px;
-  background: linear-gradient(110deg, #9b762e, #f1d68a, #a47c32);
-  color: #17120a;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.history {
-  margin-top: 10px;
-  background: #111;
-  border: 1px solid #30291c;
-  border-radius: 12px;
-  padding: 10px 12px;
-}
-
+.spin-btn { letter-spacing:2px; }
+.history { margin-top:10px;background:#111;border-color:#30291c;padding:10px 12px; }
 .history-head {
-  display: flex;
-  justify-content: space-between;
-  color: var(--gold-light);
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-bottom: 7px;
+  display:flex;justify-content:space-between;
+  color:var(--gold-light);font-size:11px;letter-spacing:1px;margin-bottom:7px;
 }
-
-.history-list {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  min-height: 25px;
-}
-
+.history-list { display:flex;gap:6px;overflow-x:auto;min-height:25px; }
 .history-item {
-  flex: 0 0 auto;
-  background: #252018;
-  color: #e6d4a4;
-  border-radius: 7px;
-  padding: 6px 9px;
-  font-size: 10px;
+  flex:0 0 auto;background:#252018;color:#e6d4a4;
+  border-radius:7px;padding:6px 9px;font-size:10px;
 }
-
-.note {
-  text-align: center;
-  color: #666;
-  font-size: 9px;
-  margin: 9px 0 2px;
-}
-
-@media (max-height: 740px) {
-  body { padding: 7px; }
-  .arena { height: 175px; }
-  .bottle-wrap, .bottle { height: 135px; }
-  .game-panel { padding: 9px; }
-  .section-label { margin-top: 9px; }
-  .spin-btn { margin-top: 9px; padding: 12px; }
+.note { text-align:center;color:#666;font-size:9px;margin:9px 0 2px; }
+.hidden { display:none !important; }
+@media(max-height:740px) {
+  body { padding:7px; }
+  .arena { height:175px; }
+  .bottle-wrap,.bottle { height:135px; }
+  .game-panel { padding:9px; }
+  .section-label { margin-top:9px; }
+  .spin-btn { margin-top:9px;padding:12px; }
 }
 </style>
 </head>
@@ -366,130 +190,125 @@ button:disabled {
   <button class="music-btn" id="musicBtn">♫ MUSIC OFF</button>
 </header>
 
-<div class="balance">
-  <span>DEMO BALANCE</span>
-  <strong id="balance">₦1,000</strong>
-</div>
-
-<main class="game-panel">
-
-  <div class="game-title">PLACE YOUR BET</div>
-
-  <div class="arena">
-    <div class="zone zone-up">UP</div>
-    <div class="zone zone-down">DOWN</div>
-    <div class="middle-line"></div>
-    <div class="middle-label">MIDDLE</div>
-
-    <div class="bottle-wrap" id="bottleWrap">
-      <svg class="bottle" viewBox="0 0 74 155" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="glass" x1="0" x2="1">
-            <stop offset="0" stop-color="#725a2c"/>
-            <stop offset=".3" stop-color="#f0d58b"/>
-            <stop offset=".55" stop-color="#9a7735"/>
-            <stop offset="1" stop-color="#4b391b"/>
-          </linearGradient>
-        </defs>
-
-        <rect x="29" y="3" width="16" height="21" rx="4"
-              fill="url(#glass)" stroke="#f0d58b"/>
-        <rect x="27" y="20" width="20" height="9" rx="3"
-              fill="#9d7937" stroke="#e4c778"/>
-
-        <path d="M27 28 L47 28 L47 43
-          Q47 49 54 57 Q63 66 63 80
-          L63 132 Q63 145 50 148
-          L24 148 Q11 145 11 132
-          L11 80 Q11 66 20 57
-          Q27 49 27 43 Z"
-          fill="url(#glass)" stroke="#e4c778" stroke-width="1.5"/>
-
-        <rect x="17" y="83" width="40" height="42" rx="5"
-              fill="#17130c" stroke="#d8b45b" stroke-width="1.5"/>
-
-        <text x="37" y="99" text-anchor="middle"
-              fill="#f5df9a" font-size="7" font-weight="bold">THE</text>
-        <text x="37" y="108" text-anchor="middle"
-              fill="#f5df9a" font-size="7" font-weight="bold">BOTTLE</text>
-        <text x="37" y="117" text-anchor="middle"
-              fill="#f5df9a" font-size="6">SPINNER</text>
-
-        <path d="M20 65 Q15 80 18 130"
-              fill="none" stroke="#fff1bd" stroke-width="2" opacity=".25"/>
-      </svg>
-    </div>
-
-    <div class="pointer"></div>
+<section class="auth-panel" id="authPanel">
+  <h2>PLAYER ACCOUNT</h2>
+  <div class="auth-tabs">
+    <button class="auth-tab active" id="loginTab">LOGIN</button>
+    <button class="auth-tab" id="registerTab">REGISTER</button>
   </div>
 
-  <div class="status" id="status">Choose UP or DOWN to begin</div>
+  <form id="authForm">
+    <label for="email">EMAIL ADDRESS</label>
+    <input id="email" type="email" autocomplete="email" required>
 
-  <div class="choices">
-    <button class="choice" data-choice="UP">
-      UP 2×
-      <span>DOUBLE</span>
-    </button>
+    <label for="password">PASSWORD</label>
+    <input id="password" type="password" minlength="8"
+      autocomplete="current-password" required>
 
-    <button class="choice" data-choice="DOWN">
-      DOWN 2×
-      <span>DOUBLE</span>
-    </button>
-  </div>
-
-  <div class="section-label">SELECT YOUR STAKE</div>
-
-  <div class="stakes">
-    <button class="stake selected" data-stake="10">₦10</button>
-    <button class="stake" data-stake="30">₦30</button>
-    <button class="stake" data-stake="100">₦100</button>
-    <button class="stake" data-stake="500">₦500</button>
-    <button class="stake" data-stake="1000">₦1,000</button>
-  </div>
-
-  <div class="custom-wrap">
-    <label for="customStake">OR ENTER A CUSTOM AMOUNT (₦)</label>
-    <input
-      id="customStake"
-      type="number"
-      min="1"
-      step="1"
-      inputmode="numeric"
-      placeholder="Enter your stake amount"
-    >
-  </div>
-
-  <button class="spin-btn" id="spinBtn">SPIN BOTTLE</button>
-
-</main>
-
-<section class="history">
-  <div class="history-head">
-    <span>RECENT RESULTS</span>
-    <span id="roundCount">0 ROUNDS</span>
-  </div>
-
-  <div class="history-list" id="historyList">
-    <span style="color:#666;font-size:10px">
-      Your results will appear here.
-    </span>
-  </div>
+    <button class="auth-action" id="authSubmit" type="submit">LOGIN</button>
+  </form>
+  <div class="auth-message" id="authMessage"></div>
 </section>
 
-<div class="note">DEMO GAME • VIRTUAL CREDITS ONLY</div>
+<div id="gameArea" class="hidden">
+
+  <div class="balance">
+    <span>DEMO BALANCE</span>
+    <div class="balance-right">
+      <strong id="balance">₦1,000</strong>
+      <button class="logout-btn" id="logoutBtn">LOG OUT</button>
+    </div>
+  </div>
+
+  <main class="game-panel">
+    <div class="game-title">PLACE YOUR BET</div>
+
+    <div class="arena">
+      <div class="zone zone-up">UP</div>
+      <div class="zone zone-down">DOWN</div>
+      <div class="middle-line"></div>
+      <div class="middle-label">MIDDLE</div>
+
+      <div class="bottle-wrap" id="bottleWrap">
+        <svg class="bottle" viewBox="0 0 74 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#725a2c"/>
+              <stop offset=".3" stop-color="#f0d58b"/>
+              <stop offset=".55" stop-color="#9a7735"/>
+              <stop offset="1" stop-color="#4b391b"/>
+            </linearGradient>
+          </defs>
+          <rect x="29" y="3" width="16" height="21" rx="4" fill="url(#glass)" stroke="#f0d58b"/>
+          <rect x="27" y="20" width="20" height="9" rx="3" fill="#9d7937" stroke="#e4c778"/>
+          <path d="M27 28 L47 28 L47 43 Q47 49 54 57 Q63 66 63 80 L63 132 Q63 145 50 148 L24 148 Q11 145 11 132 L11 80 Q11 66 20 57 Q27 49 27 43 Z"
+            fill="url(#glass)" stroke="#e4c778" stroke-width="1.5"/>
+          <rect x="17" y="83" width="40" height="42" rx="5" fill="#17130c" stroke="#d8b45b" stroke-width="1.5"/>
+          <text x="37" y="99" text-anchor="middle" fill="#f5df9a" font-size="7" font-weight="bold">THE</text>
+          <text x="37" y="108" text-anchor="middle" fill="#f5df9a" font-size="7" font-weight="bold">BOTTLE</text>
+          <text x="37" y="117" text-anchor="middle" fill="#f5df9a" font-size="6">SPINNER</text>
+          <path d="M20 65 Q15 80 18 130" fill="none" stroke="#fff1bd" stroke-width="2" opacity=".25"/>
+        </svg>
+      </div>
+      <div class="pointer"></div>
+    </div>
+
+    <div class="status" id="status">Choose UP or DOWN to begin</div>
+
+    <div class="choices">
+      <button class="choice" data-choice="UP">UP 2×<span>DOUBLE</span></button>
+      <button class="choice" data-choice="DOWN">DOWN 2×<span>DOUBLE</span></button>
+    </div>
+
+    <div class="section-label">SELECT YOUR STAKE</div>
+
+    <div class="stakes">
+      <button class="stake selected" data-stake="10">₦10</button>
+      <button class="stake" data-stake="30">₦30</button>
+      <button class="stake" data-stake="100">₦100</button>
+      <button class="stake" data-stake="500">₦500</button>
+      <button class="stake" data-stake="1000">₦1,000</button>
+    </div>
+
+    <div class="custom-wrap">
+      <label for="customStake">OR ENTER A CUSTOM AMOUNT (₦)</label>
+      <input id="customStake" type="number" min="1" step="1"
+        inputmode="numeric" placeholder="Enter your stake amount">
+    </div>
+
+    <button class="spin-btn" id="spinBtn">SPIN BOTTLE</button>
+  </main>
+
+  <section class="history">
+    <div class="history-head">
+      <span>RECENT RESULTS</span>
+      <span id="roundCount">0 ROUNDS</span>
+    </div>
+    <div class="history-list" id="historyList">
+      <span style="color:#666;font-size:10px">Your results will appear here.</span>
+    </div>
+  </section>
+
+  <div class="note">DEMO GAME • VIRTUAL CREDITS ONLY</div>
+</div>
 
 </div>
 
 <script>
-const bottleWrap = document.getElementById("bottleWrap");
-const balanceText = document.getElementById("balance");
-const statusText = document.getElementById("status");
-const spinBtn = document.getElementById("spinBtn");
-const historyList = document.getElementById("historyList");
-const roundCount = document.getElementById("roundCount");
-const musicBtn = document.getElementById("musicBtn");
-const customStakeInput = document.getElementById("customStake");
+const API = "https://bottle-spinner-api.onrender.com";
 
+const $ = id => document.getElementById(id);
+
+const authPanel = $("authPanel");
+const gameArea = $("gameArea");
+const authForm = $("authForm");
+const authMessage = $("authMessage");
+const authSubmit = $("authSubmit");
+const loginTab = $("loginTab");
+const registerTab = $("registerTab");
+
+let authMode = "login";
+let token = sessionStorage.getItem("bottleSpinnerToken");
 let balance = 1000;
 let selectedChoice = null;
 let selectedStake = 10;
@@ -503,11 +322,20 @@ let musicTimer = null;
 let musicStep = 0;
 let spinNoise = null;
 
+const bottleWrap = $("bottleWrap");
+const balanceText = $("balance");
+const statusText = $("status");
+const spinBtn = $("spinBtn");
+const historyList = $("historyList");
+const roundCount = $("roundCount");
+const musicBtn = $("musicBtn");
+const customStakeInput = $("customStake");
+
 const choices = document.querySelectorAll(".choice");
 const stakes = document.querySelectorAll(".stake");
 
 function formatMoney(value) {
-  return "₦" + value.toLocaleString("en-NG");
+  return "₦" + Number(value).toLocaleString("en-NG");
 }
 
 function updateBalance() {
@@ -520,331 +348,332 @@ function getAudio() {
     if (!AudioCtx) return null;
     audioContext = new AudioCtx();
   }
-
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-
+  if (audioContext.state === "suspended") audioContext.resume();
   return audioContext;
 }
 
-function tone(frequency, duration, volume, type = "sine", delay = 0) {
-  const ctx = getAudio();
-  if (!ctx) return;
-
-  const oscillator = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  oscillator.type = type;
-  oscillator.frequency.setValueAtTime(
-    frequency,
-    ctx.currentTime + delay
-  );
-
-  gain.gain.setValueAtTime(.0001, ctx.currentTime + delay);
-  gain.gain.exponentialRampToValueAtTime(
-    Math.max(volume, .0002),
-    ctx.currentTime + delay + .04
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    .0001,
-    ctx.currentTime + delay + duration
-  );
-
+function tone(frequency,duration,volume,type="sine",delay=0) {
+  const ctx=getAudio();
+  if(!ctx)return;
+  const oscillator=ctx.createOscillator();
+  const gain=ctx.createGain();
+  oscillator.type=type;
+  oscillator.frequency.setValueAtTime(frequency,ctx.currentTime+delay);
+  gain.gain.setValueAtTime(.0001,ctx.currentTime+delay);
+  gain.gain.exponentialRampToValueAtTime(Math.max(volume,.0002),ctx.currentTime+delay+.04);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+delay+duration);
   oscillator.connect(gain);
   gain.connect(ctx.destination);
-
-  oscillator.start(ctx.currentTime + delay);
-  oscillator.stop(ctx.currentTime + delay + duration + .05);
+  oscillator.start(ctx.currentTime+delay);
+  oscillator.stop(ctx.currentTime+delay+duration+.05);
 }
 
 function startMusic() {
-  if (!getAudio() || musicTimer) return;
-
-  const chords = [
-    [130.81, 164.81, 196],
-    [110, 138.59, 164.81],
-    [146.83, 174.61, 220],
-    [123.47, 155.56, 185]
+  if(!getAudio()||musicTimer)return;
+  const chords=[
+    [130.81,164.81,196],
+    [110,138.59,164.81],
+    [146.83,174.61,220],
+    [123.47,155.56,185]
   ];
-
-  musicTimer = setInterval(() => {
-    if (!musicOn || spinning) return;
-
-    const chord = chords[Math.floor(musicStep / 4) % chords.length];
-
-    tone(chord[musicStep % chord.length], 1.8, .018, "sine");
-
-    if (musicStep % 4 === 0) {
-      tone(chord[0] * 2, 1.3, .009, "triangle", .12);
-    }
-
+  musicTimer=setInterval(()=>{
+    if(!musicOn||spinning)return;
+    const chord=chords[Math.floor(musicStep/4)%chords.length];
+    tone(chord[musicStep%chord.length],1.8,.018);
+    if(musicStep%4===0)tone(chord[0]*2,1.3,.009,"triangle",.12);
     musicStep++;
-  }, 700);
+  },700);
 }
 
 function stopMusic() {
-  if (musicTimer) {
-    clearInterval(musicTimer);
-    musicTimer = null;
-  }
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
 }
 
 function startSpinSound() {
-  const ctx = getAudio();
-  if (!ctx) return;
-
+  const ctx=getAudio();
+  if(!ctx)return;
   stopSpinSound();
-
-  const buffer = ctx.createBuffer(
-    1,
-    ctx.sampleRate * 2,
-    ctx.sampleRate
-  );
-
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < data.length; i++) {
-    data[i] = (Math.random() * 2 - 1) * .35;
-  }
-
-  spinNoise = ctx.createBufferSource();
-  spinNoise.buffer = buffer;
-  spinNoise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(1200, ctx.currentTime);
-  filter.frequency.exponentialRampToValueAtTime(
-    220,
-    ctx.currentTime + 4.2
-  );
-
-  const gain = ctx.createGain();
-  gain.gain.setValueAtTime(.0001, ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(.10, ctx.currentTime + .5);
-  gain.gain.linearRampToValueAtTime(.0001, ctx.currentTime + 4.2);
-
+  const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.35;
+  spinNoise=ctx.createBufferSource();
+  spinNoise.buffer=buffer;
+  spinNoise.loop=true;
+  const filter=ctx.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.setValueAtTime(1200,ctx.currentTime);
+  filter.frequency.exponentialRampToValueAtTime(220,ctx.currentTime+4.2);
+  const gain=ctx.createGain();
+  gain.gain.setValueAtTime(.0001,ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(.10,ctx.currentTime+.5);
+  gain.gain.linearRampToValueAtTime(.0001,ctx.currentTime+4.2);
   spinNoise.connect(filter);
   filter.connect(gain);
   gain.connect(ctx.destination);
-
   spinNoise.start();
 }
 
 function stopSpinSound() {
-  try {
-    if (spinNoise) spinNoise.stop();
-  } catch (error) {}
-
-  spinNoise = null;
+  try{if(spinNoise)spinNoise.stop();}catch(error){}
+  spinNoise=null;
 }
 
 function playWinSound() {
-  tone(523.25, .55, .08);
-  tone(659.25, .65, .07, "sine", .13);
-  tone(783.99, .85, .07, "sine", .27);
-  tone(1046.5, 1.1, .055, "sine", .43);
+  tone(523.25,.55,.08);
+  tone(659.25,.65,.07,"sine",.13);
+  tone(783.99,.85,.07,"sine",.27);
+  tone(1046.5,1.1,.055,"sine",.43);
 }
 
 function playLossSound() {
-  tone(220, .45, .055, "triangle");
-  tone(174.61, .65, .045, "triangle", .2);
-  tone(130.81, .75, .035, "sine", .4);
+  tone(220,.45,.055,"triangle");
+  tone(174.61,.65,.045,"triangle",.2);
+  tone(130.81,.75,.035,"sine",.4);
 }
 
-musicBtn.addEventListener("click", () => {
+musicBtn.addEventListener("click",()=>{
   getAudio();
-  musicOn = !musicOn;
+  musicOn=!musicOn;
+  musicBtn.textContent=musicOn?"♫ MUSIC ON":"♫ MUSIC OFF";
+  if(musicOn)startMusic();else stopMusic();
+});
 
-  if (musicOn) {
-    musicBtn.textContent = "♫ MUSIC ON";
-    startMusic();
-  } else {
-    musicBtn.textContent = "♫ MUSIC OFF";
-    stopMusic();
+function setAuthMode(mode) {
+  authMode=mode;
+  loginTab.classList.toggle("active",mode==="login");
+  registerTab.classList.toggle("active",mode==="register");
+  authSubmit.textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
+  $("password").autocomplete=mode==="login"?"current-password":"new-password";
+  authMessage.textContent="";
+}
+
+loginTab.addEventListener("click",()=>setAuthMode("login"));
+registerTab.addEventListener("click",()=>setAuthMode("register"));
+
+async function apiRequest(path,options={}) {
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  if(token)headers.Authorization="Bearer "+token;
+
+  const response=await fetch(API+path,{...options,headers});
+  let data={};
+
+  try{data=await response.json();}catch(error){}
+
+  if(!response.ok)throw new Error(data.error||"Request failed. Please try again.");
+  return data;
+}
+
+function showGame(player) {
+  balance=Number(player.balance);
+  if(!Number.isSafeInteger(balance)||balance<0) {
+    throw new Error("The account balance returned by the server is invalid.");
+  }
+
+  updateBalance();
+  authPanel.classList.add("hidden");
+  gameArea.classList.remove("hidden");
+  statusText.textContent="Choose UP or DOWN to begin";
+}
+
+authForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(password.length<8) {
+    authMessage.textContent="Password must contain at least 8 characters.";
+    return;
+  }
+
+  authSubmit.disabled=true;
+  authMessage.textContent=authMode==="login"?"Logging in...":"Creating account...";
+
+  try {
+    const path=authMode==="login"?"/api/login":"/api/register";
+    const data=await apiRequest(path,{
+      method:"POST",
+      body:JSON.stringify({email,password})
+    });
+
+    token=data.token;
+    sessionStorage.setItem("bottleSpinnerToken",token);
+    showGame(data.player);
+    authMessage.textContent="";
+
+  } catch(error) {
+    authMessage.textContent=error.message;
+  } finally {
+    authSubmit.disabled=false;
   }
 });
 
-choices.forEach(button => {
-  button.addEventListener("click", () => {
-    if (spinning) return;
+$("logoutBtn").addEventListener("click",()=>{
+  token=null;
+  sessionStorage.removeItem("bottleSpinnerToken");
+  gameArea.classList.add("hidden");
+  authPanel.classList.remove("hidden");
+  authForm.reset();
+  setAuthMode("login");
+  statusText.textContent="Choose UP or DOWN to begin";
+});
 
-    choices.forEach(item => item.classList.remove("selected"));
+async function restoreSession() {
+  if(!token)return;
+
+  try {
+    const data=await apiRequest("/api/me");
+    showGame(data.player);
+  } catch(error) {
+    token=null;
+    sessionStorage.removeItem("bottleSpinnerToken");
+    authMessage.textContent="Please log in again.";
+  }
+}
+
+choices.forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(spinning)return;
+    choices.forEach(item=>item.classList.remove("selected"));
     button.classList.add("selected");
-
-    selectedChoice = button.dataset.choice;
-    statusText.textContent = selectedChoice + " selected";
+    selectedChoice=button.dataset.choice;
+    statusText.textContent=selectedChoice+" selected";
   });
 });
 
 function setStake(value) {
-  selectedStake = value;
-
-  stakes.forEach(item => {
-    item.classList.toggle(
-      "selected",
-      Number(item.dataset.stake) === value
-    );
+  selectedStake=value;
+  stakes.forEach(item=>{
+    item.classList.toggle("selected",Number(item.dataset.stake)===value);
   });
 }
 
-stakes.forEach(button => {
-  button.addEventListener("click", () => {
-    if (spinning) return;
-
-    customStakeInput.value = "";
+stakes.forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(spinning)return;
+    customStakeInput.value="";
     setStake(Number(button.dataset.stake));
   });
 });
 
-customStakeInput.addEventListener("input", () => {
-  if (spinning) return;
-
-  stakes.forEach(item => item.classList.remove("selected"));
-
-  const value = Number(customStakeInput.value);
-
-  if (Number.isSafeInteger(value) && value > 0) {
-    selectedStake = value;
-  }
+customStakeInput.addEventListener("input",()=>{
+  if(spinning)return;
+  stakes.forEach(item=>item.classList.remove("selected"));
+  const value=Number(customStakeInput.value);
+  if(Number.isSafeInteger(value)&&value>0)selectedStake=value;
 });
 
-function classifyFinalAngle(angle) {
-  const normalized = ((angle % 360) + 360) % 360;
-
-  if (normalized <= 75 || normalized >= 285) {
-    return "UP";
-  }
-
-  if (normalized >= 105 && normalized <= 255) {
-    return "DOWN";
-  }
-
-  return "MIDDLE";
-}
-
-function addHistory(result, outcome) {
+function addHistory(result,outcome) {
   rounds++;
-
-  roundCount.textContent =
-    rounds + (rounds === 1 ? " ROUND" : " ROUNDS");
-
-  const item = document.createElement("span");
-  item.className = "history-item";
-  item.textContent = result + " • " + outcome;
-
+  roundCount.textContent=rounds+(rounds===1?" ROUND":" ROUNDS");
+  const item=document.createElement("span");
+  item.className="history-item";
+  item.textContent=result+" • "+outcome;
   historyList.prepend(item);
-
-  while (historyList.children.length > 8) {
-    historyList.removeChild(historyList.lastChild);
-  }
+  while(historyList.children.length>8)historyList.removeChild(historyList.lastChild);
 }
 
-function spin() {
-  if (spinning) return;
+function setControlsDisabled(disabled) {
+  spinBtn.disabled=disabled;
+  choices.forEach(button=>button.disabled=disabled);
+  stakes.forEach(button=>button.disabled=disabled);
+  customStakeInput.disabled=disabled;
+}
 
-  if (!selectedChoice) {
-    statusText.textContent = "Please choose UP or DOWN first";
+async function spin() {
+  if(spinning)return;
+
+  if(!token) {
+    statusText.textContent="Please log in first.";
     return;
   }
 
-  let stake = selectedStake;
+  if(!selectedChoice) {
+    statusText.textContent="Please choose UP or DOWN first";
+    return;
+  }
 
-  if (customStakeInput.value.trim() !== "") {
-    stake = Number(customStakeInput.value);
+  let stake=selectedStake;
 
-    if (!Number.isSafeInteger(stake) || stake <= 0) {
-      statusText.textContent = "Enter a valid whole-number stake";
+  if(customStakeInput.value.trim()!=="") {
+    stake=Number(customStakeInput.value);
+    if(!Number.isSafeInteger(stake)||stake<=0) {
+      statusText.textContent="Enter a valid whole-number stake";
       return;
     }
   }
 
-  if (stake > balance) {
-    statusText.textContent =
-      "Your stake is above your available balance";
+  if(stake>balance) {
+    statusText.textContent="Your stake is above your available balance";
     return;
   }
 
-  selectedStake = stake;
+  spinning=true;
+  setControlsDisabled(true);
   getAudio();
+  if(musicOn)stopMusic();
 
-  spinning = true;
-  spinBtn.disabled = true;
+  statusText.textContent="Contacting game server...";
 
-  choices.forEach(button => button.disabled = true);
-  stakes.forEach(button => button.disabled = true);
-  customStakeInput.disabled = true;
+  try {
+    const data=await apiRequest("/api/spin",{
+      method:"POST",
+      body:JSON.stringify({choice:selectedChoice,stake})
+    });
 
-  balance -= stake;
-  updateBalance();
-
-  if (musicOn) stopMusic();
-
-  statusText.textContent = "Bottle spinning...";
-  startSpinSound();
-
-  const finalAngle = Math.random() * 360;
-  const currentNormalized =
-    ((currentRotation % 360) + 360) % 360;
-
-  const extraTurns = 5 + Math.floor(Math.random() * 3);
-
-  const rotationDelta =
-    extraTurns * 360 +
-    ((finalAngle - currentNormalized + 360) % 360);
-
-  currentRotation += rotationDelta;
-
-  bottleWrap.style.transform =
-    "rotate(" + currentRotation + "deg)";
-
-  setTimeout(() => {
-    stopSpinSound();
-
-    const actualFinalAngle =
-      ((currentRotation % 360) + 360) % 360;
-
-    const result = classifyFinalAngle(actualFinalAngle);
-
-    let outcome;
-
-    if (result === "MIDDLE") {
-      outcome = "LOSE";
-      statusText.textContent = "MIDDLE! Your stake is lost.";
-      playLossSound();
-
-    } else if (result === selectedChoice) {
-      outcome = "WIN";
-      balance += stake * 2;
-      statusText.textContent = "YOU WIN! " + result + "!";
-      playWinSound();
-
-    } else {
-      outcome = "LOSE";
-      statusText.textContent = result + "! You lost this round.";
-      playLossSound();
+    const round=data.round;
+    if(!round||!Number.isFinite(Number(round.angle))) {
+      throw new Error("The server returned an invalid game result.");
     }
 
-    updateBalance();
-    addHistory(result, outcome);
+    const finalAngle=Number(round.angle);
+    const currentNormalized=((currentRotation%360)+360)%360;
+    const extraTurns=5+Math.floor(Math.random()*3);
+    const rotationDelta=extraTurns*360+
+      ((finalAngle-currentNormalized+360)%360);
 
-    spinning = false;
-    spinBtn.disabled = false;
+    currentRotation+=rotationDelta;
+    bottleWrap.style.transform="rotate("+currentRotation+"deg)";
 
-    choices.forEach(button => button.disabled = false);
-    stakes.forEach(button => button.disabled = false);
-    customStakeInput.disabled = false;
+    statusText.textContent="Bottle spinning...";
+    startSpinSound();
 
-    if (musicOn) startMusic();
+    setTimeout(()=>{
+      stopSpinSound();
 
-  }, 4600);
+      balance=Number(round.balanceAfter);
+      updateBalance();
+
+      if(round.outcome==="WIN") {
+        statusText.textContent="YOU WIN! "+round.result+"!";
+        playWinSound();
+      } else if(round.result==="MIDDLE") {
+        statusText.textContent="MIDDLE! Your stake is lost.";
+        playLossSound();
+      } else {
+        statusText.textContent=round.result+"! You lost this round.";
+        playLossSound();
+      }
+
+      addHistory(round.result,round.outcome);
+      spinning=false;
+      setControlsDisabled(false);
+      if(musicOn)startMusic();
+
+    },4600);
+
+  } catch(error) {
+    stopSpinSound();
+    statusText.textContent=error.message;
+    spinning=false;
+    setControlsDisabled(false);
+    if(musicOn)startMusic();
+  }
 }
 
-spinBtn.addEventListener("click", spin);
+spinBtn.addEventListener("click",spin);
 
-updateBalance();
+restoreSession();
 </script>
 </body>
 </html>
