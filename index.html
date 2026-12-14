@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE BOTTLE SPINNER</title>
 
 <style>
@@ -14,96 +14,123 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #173c70, #061329 70%);
+  background: radial-gradient(circle at top, #173c70, #061329 75%);
   color: white;
   min-height: 100vh;
-  padding: 22px 15px;
+  padding: 12px;
 }
 
 .container {
-  max-width: 480px;
+  max-width: 440px;
   margin: auto;
 }
 
 header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 
 header h1 {
   color: #e8bd60;
-  font-size: 27px;
+  font-size: 24px;
   letter-spacing: 2px;
 }
 
 header p {
   color: #b9c8dc;
-  margin-top: 8px;
-  font-size: 13px;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
 .card {
-  background: rgba(13, 34, 65, 0.95);
+  background: rgba(13, 34, 65, .96);
   border: 1px solid rgba(232,189,96,.35);
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 11px;
 }
 
 .balance {
   text-align: center;
+  padding: 10px;
 }
 
 .balance small {
   color: #aabbd2;
-  font-size: 13px;
+  font-size: 11px;
 }
 
 .balance h2 {
   color: #e8bd60;
-  font-size: 32px;
-  margin-top: 8px;
+  font-size: 27px;
+  margin-top: 4px;
 }
 
 .arena {
-  height: 280px;
-  border-radius: 18px;
-  border: 1px solid rgba(232,189,96,.4);
-  background:
-    radial-gradient(ellipse, #254a72 0%, #102b4c 55%, #081a32 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 10px;
-  overflow: hidden;
+  height: 245px;
+  border-radius: 15px;
+  border: 1px solid rgba(232,189,96,.45);
+  background: radial-gradient(ellipse, #254a72, #102b4c 65%, #081a32);
   position: relative;
-}
-
-.direction {
-  color: #e8bd60;
-  font-weight: bold;
-  letter-spacing: 3px;
-  font-size: 15px;
-}
-
-.bottle-stage {
-  width: 190px;
-  height: 100px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 700px;
+}
+
+.zone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #e8bd60;
+  pointer-events: none;
+}
+
+.zone.up {
+  top: 0;
+  align-items: flex-start;
+  padding-top: 12px;
+}
+
+.zone.down {
+  bottom: 0;
+  align-items: flex-end;
+  padding-bottom: 12px;
+}
+
+.middle-line {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  height: 2px;
+  background: #f3d58e;
+  top: 50%;
+  box-shadow: 0 0 8px rgba(243,213,142,.5);
+}
+
+.bottle-stage {
+  width: 180px;
+  height: 80px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .bottle {
-  width: 165px;
-  height: 48px;
-  position: relative;
-  transform-origin: center center;
-  filter: drop-shadow(0 8px 5px rgba(0,0,0,.4));
+  width: 150px;
+  height: 44px;
+  transform: rotate(-90deg);
+  transform-origin: center;
   will-change: transform;
+  filter: drop-shadow(0 7px 5px rgba(0,0,0,.4));
 }
 
 .bottle svg {
@@ -115,31 +142,32 @@ header p {
 .result {
   text-align: center;
   color: #e8bd60;
-  min-height: 25px;
-  margin-top: 14px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 14px;
+  min-height: 20px;
+  margin-top: 12px;
 }
 
 .section-title {
   color: #e8bd60;
-  margin-bottom: 13px;
-  font-size: 15px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: bold;
 }
 
 .stakes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
+  gap: 8px;
 }
 
 button {
   cursor: pointer;
   border: none;
-  border-radius: 10px;
-  padding: 13px 8px;
+  border-radius: 9px;
+  padding: 12px 7px;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .stakes button,
@@ -158,11 +186,11 @@ button.selected {
 .choice {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .choice button {
-  padding: 16px;
+  padding: 14px;
   font-size: 16px;
 }
 
@@ -170,9 +198,9 @@ button.selected {
   width: 100%;
   background: linear-gradient(135deg, #f1d083, #c18b2d);
   color: #14233a;
-  font-size: 17px;
-  padding: 17px;
-  margin-top: 17px;
+  font-size: 16px;
+  padding: 15px;
+  margin-top: 12px;
 }
 
 #spinButton:disabled {
@@ -183,11 +211,11 @@ button.selected {
 .history {
   list-style: none;
   color: #c6d3e4;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .history li {
-  padding: 10px 0;
+  padding: 8px 0;
   border-bottom: 1px solid rgba(255,255,255,.08);
   display: flex;
   justify-content: space-between;
@@ -196,9 +224,9 @@ button.selected {
 .disclaimer {
   text-align: center;
   color: #91a4bd;
-  font-size: 11px;
-  line-height: 1.5;
-  margin: 18px 5px;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 10px 5px;
 }
 </style>
 </head>
@@ -208,7 +236,7 @@ button.selected {
 
 <header>
   <h1>THE BOTTLE SPINNER</h1>
-  <p>Choose your direction. Watch the bottle spin.</p>
+  <p>Choose your direction. Let the bottle decide.</p>
 </header>
 
 <div class="card balance">
@@ -218,7 +246,10 @@ button.selected {
 
 <div class="card">
   <div class="arena">
-    <div class="direction">UP</div>
+
+    <div class="zone up">UP</div>
+    <div class="zone down">DOWN</div>
+    <div class="middle-line"></div>
 
     <div class="bottle-stage">
       <div class="bottle" id="bottle">
@@ -231,57 +262,37 @@ button.selected {
             </linearGradient>
           </defs>
 
-          <!-- Bottle neck and body -->
-          <path d="M120 7
-                   L226 7
-                   Q237 7 237 18
-                   L237 52
-                   Q237 63 226 63
-                   L120 63
-                   Q108 63 108 52
-                   L108 18
-                   Q108 7 120 7Z"
-                fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
+          <path d="M120 7 L226 7 Q237 7 237 18 L237 52 Q237 63 226 63 L120 63 Q108 63 108 52 L108 18 Q108 7 120 7Z"
+            fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
 
-          <path d="M18 20
-                   L108 20
-                   L108 50
-                   L18 50
-                   Q7 50 7 39
-                   L7 31
-                   Q7 20 18 20Z"
-                fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
+          <path d="M18 20 L108 20 L108 50 L18 50 Q7 50 7 39 L7 31 Q7 20 18 20Z"
+            fill="url(#glass)" stroke="#f8dda0" stroke-width="2"/>
 
-          <!-- Neck -->
-          <rect x="0" y="25" width="25" height="20"
-                rx="4" fill="#c99b42" stroke="#f8dda0" stroke-width="2"/>
+          <rect x="0" y="25" width="25" height="20" rx="4"
+            fill="#c99b42" stroke="#f8dda0" stroke-width="2"/>
 
-          <!-- Cap -->
           <rect x="0" y="23" width="9" height="24"
-                rx="2" fill="#e8bd60"/>
+            rx="2" fill="#e8bd60"/>
 
-          <!-- Label -->
           <rect x="130" y="15" width="78" height="40"
-                rx="5" fill="#102a4b" stroke="#f5d58c" stroke-width="2"/>
+            rx="5" fill="#102a4b" stroke="#f5d58c" stroke-width="2"/>
 
           <text x="169" y="39" text-anchor="middle"
-                font-size="10" font-weight="bold" fill="#f5d58c">
+            font-size="10" font-weight="bold" fill="#f5d58c">
             SPINNER
           </text>
         </svg>
       </div>
     </div>
-
-    <div class="direction">DOWN</div>
   </div>
 
-  <div class="result" id="result">Choose your direction to begin</div>
+  <div class="result" id="result">Choose UP or DOWN to begin</div>
 </div>
 
 <div class="card">
-  <div class="section-title">SELECT YOUR DEMO STAKE</div>
+  <div class="section-title">SELECT DEMO STAKE</div>
   <div class="stakes">
-    <button onclick="selectStake(10,this)">₦10</button>
+    <button class="selected" onclick="selectStake(10,this)">₦10</button>
     <button onclick="selectStake(30,this)">₦30</button>
     <button onclick="selectStake(100,this)">₦100</button>
     <button onclick="selectStake(500,this)">₦500</button>
@@ -291,6 +302,7 @@ button.selected {
 
 <div class="card">
   <div class="section-title">CHOOSE YOUR DIRECTION</div>
+
   <div class="choice">
     <button onclick="selectDirection('UP',this)">UP</button>
     <button onclick="selectDirection('DOWN',this)">DOWN</button>
@@ -307,8 +319,8 @@ button.selected {
 </div>
 
 <p class="disclaimer">
-  DEMO VERSION ONLY. All balances and stakes are virtual credits
-  with no cash value. No real-money deposits, wagers or withdrawals.
+  DEMO VERSION ONLY. All credits are virtual and have no cash value.
+  No real-money deposits, wagers or withdrawals.
 </p>
 
 </div>
@@ -369,17 +381,31 @@ function spin() {
 
   spinning = true;
   spinButton.disabled = true;
-  result.textContent = "The bottle is spinning...";
+  result.textContent = "Bottle spinning...";
 
   balance -= stake;
   updateBalance();
 
-  const outcome = Math.random() < 0.5 ? "UP" : "DOWN";
+  // Three possible landing areas:
+  // UP zone, DOWN zone, or the middle dividing line.
+  const random = Math.random();
 
-  // UP is 0 degrees; DOWN is 180 degrees.
-  const finalAngle = outcome === "UP" ? 0 : 180;
+  let outcome;
+  let finalAngle;
 
-  // Add several full turns before the bottle settles.
+  if (random < 0.40) {
+    outcome = "UP";
+    finalAngle = -90 + (Math.random() * 40 - 20);
+  } else if (random < 0.80) {
+    outcome = "DOWN";
+    finalAngle = 90 + (Math.random() * 40 - 20);
+  } else {
+    outcome = "MIDDLE";
+    finalAngle = Math.random() < 0.5
+      ? Math.random() * 30 - 15
+      : 180 + (Math.random() * 30 - 15);
+  }
+
   const fullTurns = 6 + Math.floor(Math.random() * 4);
   const targetAngle = fullTurns * 360 + finalAngle;
 
@@ -389,7 +415,7 @@ function spin() {
 
   bottleAnimation = bottle.animate(
     [
-      { transform: "rotate(0deg)" },
+      { transform: "rotate(-90deg)" },
       { transform: `rotate(${targetAngle}deg)` }
     ],
     {
@@ -400,7 +426,6 @@ function spin() {
   );
 
   bottleAnimation.onfinish = () => {
-    // Keep the final orientation after the animation completes.
     bottle.style.transform = `rotate(${finalAngle}deg)`;
     bottleAnimation.cancel();
     bottleAnimation = null;
@@ -410,25 +435,28 @@ function spin() {
 }
 
 function finishGame(outcome) {
-  const won = direction === outcome;
+  let status;
 
-  if (won) {
+  if (outcome === "MIDDLE") {
+    status = "BOTH LOSE — BOTTLE LANDED ON THE MIDDLE LINE.";
+  } else if (direction === outcome) {
     const prize = stake * 2;
     balance += prize;
-    result.textContent = "RESULT: " + outcome + " — YOU WON ₦" +
-      prize.toLocaleString("en-NG") + " demo credits!";
+    status = outcome + " — YOU WON " +
+      "₦" + prize.toLocaleString("en-NG") + " DEMO CREDITS!";
   } else {
-    result.textContent = "RESULT: " + outcome + " — You lost this demo round.";
+    status = outcome + " — YOU LOST THIS ROUND.";
   }
 
+  result.textContent = status;
   updateBalance();
-  addHistory(outcome, won);
+  addHistory(outcome, status);
 
   spinning = false;
   spinButton.disabled = false;
 }
 
-function addHistory(outcome, won) {
+function addHistory(outcome, status) {
   const history = document.getElementById("history");
 
   if (history.children.length === 1 &&
@@ -437,20 +465,24 @@ function addHistory(outcome, won) {
   }
 
   const item = document.createElement("li");
-  const status = won ? "WON" : "LOST";
 
-  item.innerHTML =
-    `<span>${outcome}</span><span>${status}</span>`;
+  const left = document.createElement("span");
+  left.textContent = outcome;
+
+  const right = document.createElement("span");
+  right.textContent = status;
+
+  item.appendChild(left);
+  item.appendChild(right);
 
   history.prepend(item);
 
-  while (history.children.length > 6) {
+  while (history.children.length > 5) {
     history.removeChild(history.lastChild);
   }
 }
 
 updateBalance();
-document.querySelector(".stakes button").classList.add("selected");
 </script>
 
 </body>
